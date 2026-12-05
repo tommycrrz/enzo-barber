@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navaja &amp; Co. · Barbería · Reservá tu turno</title>
+<meta name="theme-color" content="#0D0D0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   1. TOKENS
+   ========================================================== */
+:root{
+  --bg:#0D0D0F;
+  --surface:#16161A;
+  --surface-2:#1F1F24;
+  --border:#2C2C33;
+  --text:#F4F4F5;
+  --muted:#8E8E98;
+  --radius:10px;
+  --t:200ms ease;
+  --font-display:'Bebas Neue','Arial Narrow',Impact,sans-serif;
+  --font-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.wrap{width:100%;max-width:760px;margin-inline:auto;padding-inline:16px}
+.display{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
+
+/* ==========================================================
+   3. HEADER
+   ========================================================== */
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(13,13,15,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding-top:env(safe-area-inset-top,0);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-size:30px;line-height:1}
+.nav{display:flex;gap:6px}
+.nav a{
+  font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;
+  color:var(--muted);text-decoration:none;transition:color var(--t),background var(--t);
+}
+.nav a:hover{color:var(--text);background:var(--surface-2)}
+.nav a.primary{background:var(--text);color:var(--bg)}
+.nav a.primary:hover{background:#fff}
+
+.hero{padding:36px 0 8px}
+.hero h1{font-size:clamp(56px,17vw,104px);line-height:.9}
+.hero p{margin-top:14px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.hero .hours{font-family:var(--font-display);font-size:22px;letter-spacing:.12em;color:var(--text);margin-top:18px}
+
+/* ==========================================================
+   4. SECCIONES
+   ========================================================== */
+section{padding:44px 0 8px}
+.section-title{font-size:44px;line-height:1}
+.section-sub{color:var(--muted);margin:6px 0 20px}
+.step-label{font-size:13px;font-weight:600;color:var(--muted);margin:22px 0 10px}
+
+/* ---------- Días ---------- */
+.days{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin-inline:-16px;
+  scroll-snap-type:x proximity;scrollbar-width:none;
+}
+.days::-webkit-scrollbar{display:none}
+.day{
+  flex:0 0 68px;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 0;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  transition:background var(--t),color var(--t),border-color var(--t),transform var(--t);
+}
+.day small{font-size:12px;font-weight:600;color:var(--muted);text-transform:capitalize}
+.day b{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1}
+.day em{font-style:normal;font-size:11px;color:var(--muted)}
+.day:hover:not(:disabled){border-color:var(--muted)}
+.day:active:not(:disabled){transform:scale(.97)}
+.day[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.day[aria-pressed="true"] small,.day[aria-pressed="true"] em{color:#44444c}
+.day:disabled{opacity:.4;cursor:not-allowed;background:transparent;border-style:dashed}
+
+/* ---------- Horarios ---------- */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:560px){.slots{grid-template-columns:repeat(4,1fr)}}
+.slot{
+  padding:14px 0;border-radius:var(--radius);text-align:center;
+  background:var(--surface);border:1px solid var(--border);
+  font-family:var(--font-display);font-size:26px;letter-spacing:.08em;line-height:1;
+  transition:background var(--t),color var(--t),border-color var(--t),transform var(--t);
+}
+.slot:hover:not(:disabled){border-color:var(--muted)}
+.slot:active:not(:disabled){transform:scale(.97)}
+.slot[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.slot:disabled{color:var(--muted);background:transparent;text-decoration:line-through;opacity:.55;cursor:not-allowed}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--border);background:var(--surface)}
+.legend i.sel{background:var(--text);border-color:var(--text)}
+.legend i.busy{background:transparent;border-style:dashed}
+
+/* ---------- Formulario ---------- */
+.form{
+  margin-top:26px;background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:18px;
+  transition:opacity var(--t),transform var(--t);
+}
+.form[data-locked="true"]{opacity:.45;pointer-events:none;transform:translateY(4px)}
+.form h3{font-size:28px;margin-bottom:12px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input{
+  width:100%;padding:14px;border-radius:8px;background:var(--surface-2);
+  border:1px solid var(--border);font-size:16px; /* 16px evita zoom en iOS */
+  transition:border-color var(--t);
+}
+.field input:focus{outline:0;border-color:var(--text)}
+.field.invalid input{border-color:#d4d4d8}
+.field .err{display:none;font-size:13px;margin-top:6px;color:var(--text)}
+.field.invalid .err{display:block}
+.summary{
+  background:var(--bg);border:1px dashed var(--border);border-radius:8px;
+  padding:12px 14px;margin:6px 0 16px;font-size:15px;color:var(--muted);
+}
+.summary strong{color:var(--text);font-weight:600}
+.btn{
+  display:block;width:100%;padding:16px;border-radius:var(--radius);
+  background:var(--text);color:var(--bg);text-align:center;text-decoration:none;
+  font-family:var(--font-display);font-size:24px;letter-spacing:.1em;line-height:1;
+  transition:background var(--t),transform var(--t),opacity var(--t);
+}
+.btn:hover:not(:disabled){background:#fff}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border);margin-top:10px}
+.btn.ghost:hover{background:var(--surface-2)}
+
+/* ---------- Galería ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:560px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.cut{
+  position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;
+  background:var(--surface-2);border:1px solid var(--border);
+  transition:transform var(--t),border-color var(--t);
+}
+.cut:hover{border-color:var(--muted)}
+.cut:active{transform:scale(.98)}
+.cut img,.ph{width:100%;height:100%;object-fit:cover;transition:transform 250ms ease}
+.cut:hover img,.cut:hover .ph{transform:scale(1.04)}
+/* Bloque limpio que se muestra mientras no haya foto real */
+.ph{
+  display:grid;place-items:center;
+  background:repeating-linear-gradient(135deg,#1F1F24 0 14px,#1a1a1f 14px 28px);
+  font-family:var(--font-display);font-size:64px;color:#3a3a42;letter-spacing:.05em;
+}
+.cut .tag{
+  position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;text-align:left;
+  background:linear-gradient(transparent,rgba(13,13,15,.9));
+  font-family:var(--font-display);font-size:24px;letter-spacing:.1em;
+}
+
+/* ---------- Footer ---------- */
+footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;text-align:center}
+
+/* ==========================================================
+   5. MODALES (lightbox + confirmación)
+   ========================================================== */
+.overlay{
+  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;
+  background:rgba(0,0,0,.78);
+  opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t);
+}
+.overlay.open{opacity:1;visibility:visible}
+.dialog{
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;
+  transform:translateY(12px) scale(.98);transition:transform 250ms ease;
+}
+.overlay.open .dialog{transform:none}
+.dialog .close{
+  float:right;width:36px;height:36px;border-radius:50%;background:var(--surface-2);
+  font-size:20px;line-height:1;transition:background var(--t);
+}
+.dialog .close:hover{background:var(--border)}
+.lightbox-img{aspect-ratio:3/4;border-radius:10px;overflow:hidden;margin:10px 0 14px;background:var(--surface-2)}
+.lightbox-img img,.lightbox-img .ph{width:100%;height:100%;object-fit:cover}
+.lightbox-title{font-size:38px;line-height:1;margin-bottom:12px}
+
+.ticket{margin:14px 0 18px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+.ticket div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:15px}
+.ticket div:last-child{border-bottom:0}
+.ticket span{color:var(--muted)}
+.ticket b{font-weight:600;text-align:right}
+.ticket .big{font-family:var(--font-display);font-weight:400;font-size:26px;letter-spacing:.08em;line-height:1.1}
+.check{
+  width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);
+  display:grid;place-items:center;font-size:28px;margin-bottom:12px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand display" href="#top" style="color:inherit;text-decoration:none">Navaja &amp; Co.</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cortes">Cortes</a>
+      <a href="#reservar" class="primary">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="wrap hero">
+    <h1 class="display">Barbería<br>sin vueltas.</h1>
+    <p>Elegí día y horario, dejá tu nombre y listo. Sin registros.</p>
+    <p class="hours">LUN A SÁB · 13:00 A 22:00 HS</p>
+  </div>
+
+  <!-- ================= SECCIÓN 1: RESERVA ================= -->
+  <section id="reservar">
+    <div class="wrap">
+      <h2 class="section-title display">Reservá tu turno</h2>
+      <p class="section-sub">Turnos de 45 minutos. Domingos cerrado.</p>
+
+      <p class="step-label">1. Elegí el día</p>
+      <div class="days" id="days" role="group" aria-label="Días disponibles"></div>
+
+      <p class="step-label">2. Elegí el horario</p>
+      <div class="slots" id="slots" role="group" aria-label="Horarios disponibles"></div>
+      <div class="legend">
+        <span><i></i>Disponible</span>
+        <span><i class="sel"></i>Elegido</span>
+        <span><i class="busy"></i>Ocupado</span>
+      </div>
+
+      <form class="form" id="form" data-locked="true" novalidate>
+        <h3 class="display">3. Tus datos</h3>
+        <div class="field" id="f-name">
+          <label for="name">Nombre y apellido</label>
+          <input id="name" type="text" autocomplete="name" placeholder="Ej: Martín Gómez">
+          <div class="err">Ingresá tu nombre y apellido.</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="phone">Teléfono / WhatsApp</label>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 385 123 4567">
+          <div class="err">Ingresá un teléfono válido (8 a 15 números).</div>
+        </div>
+        <div class="summary" id="summary">Elegí un día y un horario para ver el resumen.</div>
+        <button class="btn" id="confirm" type="submit" disabled>Confirmar turno</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= SECCIÓN 2: GALERÍA ================= -->
+  <section id="cortes">
+    <div class="wrap">
+      <h2 class="section-title display">Cortes</h2>
+      <p class="section-sub">Tocá una foto para verla y reservar ese estilo.</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Navaja &amp; Co. · Lun a Sáb 13:00 a 22:00 hs</div></footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="dialog">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <div class="lightbox-img" id="lb-img"></div>
+    <h3 class="lightbox-title display" id="lb-title"></h3>
+    <button class="btn" id="lb-book">Reservar este estilo</button>
+  </div>
+</div>
+
+<!-- ================= CONFIRMACIÓN ================= -->
+<div class="overlay" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title">
+  <div class="dialog">
+    <button class="close" data-close aria-label="Cerrar">×</button>
+    <div class="check" aria-hidden="true">✓</div>
+    <h3 class="lightbox-title display" id="done-title">Turno confirmado</h3>
+    <div class="ticket" id="ticket"></div>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button class="btn ghost" data-close>Listo</button>
+  </div>
+</div>
+
+<script>
+/* ==========================================================
+   CONFIGURACIÓN — editá acá lo que necesites
+   ========================================================== */
+const CONFIG = {
+  shopName: 'Navaja & Co.',
+  shopWhatsApp: '',        // Número de la barbería con código de país, sin + ni espacios. Ej: '5493851234567'. Vacío = el cliente elige el contacto.
+  openHour: 13,            // 13:00
+  slotMinutes: 45,         // duración de cada turno
+  slotsPerDay: 12,         // 13:00 → 22:00
+  daysToShow: 14,          // cuántos días hacia adelante mostrar
+  storageKey: 'navaja_reservas_v1'
+};
+
+/* Cortes de la galería. Para usar fotos reales, completá `img` con la ruta/URL.
+   Si `img` está vacío se muestra un bloque placeholder limpio. */
+const CUTS = [
+  { name: 'Fade',      img: '' },
+  { name: 'Clásico',   img: '' },
+  { name: 'Mullet',    img: '' },
+  { name: 'Barba',     img: '' },
+  { name: 'Taper',     img: '' },
+  { name: 'Texturado', img: '' },
+  { name: 'Pompadour', img: '' },
+  { name: 'Rapado',    img: '' }
+];
+
+/* ==========================================================
+   UTILIDADES
+   ========================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const DAYS_SHORT = ['dom','lun','mar','mié','jue','vie','sáb'];
+const DAYS_LONG  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MONTHS     = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtMinutes = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+
+/* Los 12 horarios: [{start:'13:00', end:'13:45', min:780}, …] */
+const SLOTS = Array.from({length: CONFIG.slotsPerDay}, (_, i) => {
+  const min = CONFIG.openHour*60 + i*CONFIG.slotMinutes;
+  return { start: fmtMinutes(min), end: fmtMinutes(min + CONFIG.slotMinutes), min };
+});
+
+/* ---------- Persistencia (localStorage) ---------- */
+function loadBookings(){
+  try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}; }
+  catch { return {}; }
+}
+function saveBooking(key, booking){
+  const all = loadBookings();
+  (all[key] = all[key] || []).push(booking);
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(all)); } catch {}
+}
+
+/* ---------- Horarios ocupados de ejemplo ----------
+   Se generan a partir de la fecha (siempre los mismos para el mismo día)
+   para poder probar la interfaz sin backend. */
+function demoBusy(key){
+  let h = 0;
+  for (const c of key) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  const busy = new Set();
+  const count = 3 + (h % 3);                       // 3 a 5 turnos ocupados
+  for (let i = 0; i < count; i++){
+    h = (h*1103515245 + 12345) >>> 0;
+    busy.add(SLOTS[h % SLOTS.length].start);
+  }
+  return busy;
+}
+function busySet(key){
+  const set = demoBusy(key);
+  (loadBookings()[key] || []).forEach(b => set.add(b.start));
+  return set;
+}
+
+/* ==========================================================
+   ESTADO
+   ========================================================== */
+const state = { day: null, slot: null, style: null };
+const days = [];   // [{date, key, closed}]
+
+/* ==========================================================
+   DÍAS
+   ========================================================== */
+function buildDays(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 0; i < CONFIG.daysToShow; i++){
+    const date = new Date(today); date.setDate(today.getDate() + i);
+    days.push({ date, key: dateKey(date), closed: date.getDay() === 0 });
+  }
+  const wrap = $('#days');
+  days.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.disabled = d.closed;
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML = `<small>${i === 0 ? 'hoy' : DAYS_SHORT[d.date.getDay()]}</small>
+                   <b>${d.date.getDate()}</b>
+                   <em>${d.closed ? 'cerrado' : MONTHS[d.date.getMonth()]}</em>`;
+    b.addEventListener('click', () => selectDay(i));
+    wrap.appendChild(b);
+  });
+}
+function selectDay(i){
+  state.day = days[i]; state.slot = null;
+  document.querySelectorAll('.day').forEach((el, idx) => el.setAttribute('aria-pressed', idx === i));
+  renderSlots(); updateUI();
+}
+
+/* ==========================================================
+   HORARIOS
+   ========================================================== */
+function renderSlots(){
+  const wrap = $('#slots'); wrap.innerHTML = '';
+  const busy = state.day ? busySet(state.day.key) : new Set();
+  const now = new Date();
+  const isToday = state.day && state.day.key === dateKey(now);
+  const nowMin = now.getHours()*60 + now.getMinutes();
+
+  SLOTS.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'slot'; b.textContent = s.start;
+    const past = isToday && s.min <= nowMin;              // ya pasó hoy
+    b.disabled = !state.day || busy.has(s.start) || past;
+    b.setAttribute('aria-pressed', state.slot === s.start);
+    if (busy.has(s.start)) b.title = 'Ocupado';
+    b.addEventListener('click', () => { state.slot = s; renderSlots(); updateUI(); });
+    wrap.appendChild(b);
+  });
+}
+
+/* ==========================================================
+   FORMULARIO + RESUMEN
+   ========================================================== */
+const form = $('#form'), nameIn = $('#name'), phoneIn = $('#phone');
+
+const longDate = d => `${DAYS_LONG[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
+
+function updateUI(){
+  const ready = state.day && state.slot;
+  form.dataset.locked = !ready;
+  $('#confirm').disabled = !ready;
+  $('#summary').innerHTML = ready
+    ? `<strong>${longDate(state.day.date)}</strong> · ${state.slot.start} a ${state.slot.end} hs` +
+      (state.style ? `<br>Estilo: <strong>${state.style}</strong>` : '')
+    : 'Elegí un día y un horario para ver el resumen.';
+}
+
+/* Validación básica */
+const validName  = v => v.trim().split(/\s+/).filter(w => w.length >= 2).length >= 2;
+const validPhone = v => { const n = v.replace(/[\s\-().+]/g,''); return /^\d{8,15}$/.test(n); };
+
+function setInvalid(id, bad){ $(id).classList.toggle('invalid', bad); }
+nameIn.addEventListener('input',  () => setInvalid('#f-name', false));
+phoneIn.addEventListener('input', () => setInvalid('#f-phone', false));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!state.day || !state.slot) return;
+
+  const okName = validName(nameIn.value), okPhone = validPhone(phoneIn.value);
+  setInvalid('#f-name', !okName); setInvalid('#f-phone', !okPhone);
+  if (!okName) return nameIn.focus();
+  if (!okPhone) return phoneIn.focus();
+
+  // Evita doble reserva si el horario se ocupó mientras tanto
+  if (busySet(state.day.key).has(state.slot.start)) { renderSlots(); return; }
+
+  const booking = {
+    start: state.slot.start, end: state.slot.end,
+    name: nameIn.value.trim(), phone: phoneIn.value.trim(),
+    style: state.style || ''
+  };
+  saveBooking(state.day.key, booking);
+  showConfirmation(booking, state.day.date);
+
+  // Reinicia el flujo
+  state.slot = null; state.style = null; form.reset();
+  renderSlots(); updateUI();
+});
+
+/* ==========================================================
+   CONFIRMACIÓN
+   ========================================================== */
+function showConfirmation(b, date){
+  const rows = [
+    ['Día', longDate(date)],
+    ['Horario', `<span class="big">${b.start} A ${b.end}</span>`],
+    ['Nombre', b.name],
+    ['Teléfono', b.phone]
+  ];
+  if (b.style) rows.push(['Estilo', b.style]);
+  $('#ticket').innerHTML = rows.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+
+  const msg = `Hola ${CONFIG.shopName}! Reservé un turno:\n` +
+    `📅 ${longDate(date)}\n🕒 ${b.start} a ${b.end} hs\n👤 ${b.name}\n📞 ${b.phone}` +
+    (b.style ? `\n✂️ Estilo: ${b.style}` : '');
+  $('#wa').href = `https://wa.me/${CONFIG.shopWhatsApp}?text=${encodeURIComponent(msg)}`;
+  openModal('#done');
+}
+
+/* ==========================================================
+   GALERÍA + LIGHTBOX
+   ========================================================== */
+function mediaHTML(c){
+  return c.img
+    ? `<img src="${c.img}" alt="Corte ${c.name}" loading="lazy">`
+    : `<div class="ph" aria-hidden="true">${c.name[0]}</div>`;
+}
+function buildGallery(){
+  const g = $('#gallery');
+  CUTS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cut';
+    b.setAttribute('aria-label', `Ver corte ${c.name}`);
+    b.innerHTML = `${mediaHTML(c)}<span class="tag display">${c.name}</span>`;
+    b.addEventListener('click', () => openLightbox(c));
+    g.appendChild(b);
+  });
+}
+let currentCut = null;
+function openLightbox(c){
+  currentCut = c;
+  $('#lb-img').innerHTML = mediaHTML(c);
+  $('#lb-title').textContent = c.name;
+  openModal('#lightbox');
+}
+$('#lb-book').addEventListener('click', () => {
+  state.style = currentCut.name;
+  closeModals();
+  updateUI();
+  // Lleva al selector de turnos
+  setTimeout(() => $('#reservar').scrollIntoView({ behavior: 'smooth' }), 220);
+});
+
+/* ==========================================================
+   MODALES — abrir / cerrar
+   ========================================================== */
+let lastFocus = null;
+function openModal(sel){
+  lastFocus = document.activeElement;
+  const m = $(sel); m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => m.querySelector('.close')?.focus(), 50);
+}
+function closeModals(){
+  document.querySelectorAll('.overlay.open').forEach(m => m.classList.remove('open'));
+  document.body.style.overflow = '';
+  lastFocus?.focus?.();
+}
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModals(); });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+/* ==========================================================
+   INICIO
+   ========================================================== */
+buildDays();
+buildGallery();
+renderSlots();
+// Selecciona automáticamente el primer día hábil para ahorrar un toque
+const first = days.findIndex(d => !d.closed);
+if (first >= 0) selectDay(first);
+</script>
+</body>
+</html>
