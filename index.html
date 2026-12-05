@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Navaja &amp; Co. · Barbería · Reservá tu turno</title>
+<title>ENZO STYLE CUTS · Barbería</title>
 <meta name="theme-color" content="#0D0D0F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,14 +14,9 @@
    1. TOKENS
    ========================================================== */
 :root{
-  --bg:#0D0D0F;
-  --surface:#16161A;
-  --surface-2:#1F1F24;
-  --border:#2C2C33;
-  --text:#F4F4F5;
-  --muted:#8E8E98;
-  --radius:10px;
-  --t:200ms ease;
+  --bg:#0D0D0F; --surface:#16161A; --surface-2:#1F1F24; --border:#2C2C33;
+  --text:#F4F4F5; --muted:#8E8E98;
+  --radius:10px; --t:200ms ease;
   --font-display:'Bebas Neue','Arial Narrow',Impact,sans-serif;
   --font-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -30,12 +25,8 @@
    2. BASE
    ========================================================== */
 *,*::before,*::after{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{
-  background:var(--bg);color:var(--text);
-  font-family:var(--font-body);font-size:16px;line-height:1.5;
-  padding-bottom:env(safe-area-inset-bottom,0);
-}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 img{display:block;max-width:100%}
@@ -44,28 +35,26 @@ img{display:block;max-width:100%}
 .display{font-family:var(--font-display);font-weight:400;text-transform:uppercase;letter-spacing:.06em}
 
 /* ==========================================================
-   3. HEADER
+   3. HEADER / HERO
    ========================================================== */
-.site-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(13,13,15,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border);
-  padding-top:env(safe-area-inset-top,0);
-}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(13,13,15,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand{font-size:30px;line-height:1}
+.brand{font-size:28px;line-height:1;color:inherit;text-decoration:none}
 .nav{display:flex;gap:6px}
-.nav a{
-  font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;
-  color:var(--muted);text-decoration:none;transition:color var(--t),background var(--t);
-}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);text-decoration:none;transition:color var(--t),background var(--t)}
 .nav a:hover{color:var(--text);background:var(--surface-2)}
 .nav a.primary{background:var(--text);color:var(--bg)}
 .nav a.primary:hover{background:#fff}
 
+/* Franja que solo existe en modo barbería */
+.banner{background:var(--text);color:var(--bg)}
+.banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.banner strong{font-family:var(--font-display);font-weight:400;font-size:20px;letter-spacing:.1em}
+.banner a{color:var(--bg);font-weight:600;font-size:14px;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+
 .hero{padding:36px 0 8px}
 .hero h1{font-size:clamp(56px,17vw,104px);line-height:.9}
-.hero p{margin-top:14px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.hero p{margin-top:14px;color:var(--muted);font-weight:500}
 .hero .hours{font-family:var(--font-display);font-size:22px;letter-spacing:.12em;color:var(--text);margin-top:18px}
 
 /* ==========================================================
@@ -76,19 +65,10 @@ section{padding:44px 0 8px}
 .section-sub{color:var(--muted);margin:6px 0 20px}
 .step-label{font-size:13px;font-weight:600;color:var(--muted);margin:22px 0 10px}
 
-/* ---------- Días ---------- */
-.days{
-  display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin-inline:-16px;
-  scroll-snap-type:x proximity;scrollbar-width:none;
-}
+/* ---------- Selector de días ---------- */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 10px;margin-inline:-16px;scroll-snap-type:x proximity;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
-.day{
-  flex:0 0 68px;scroll-snap-align:start;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:10px 0;border-radius:var(--radius);
-  background:var(--surface);border:1px solid var(--border);
-  transition:background var(--t),color var(--t),border-color var(--t),transform var(--t);
-}
+.day{flex:0 0 68px;min-height:72px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);transition:background var(--t),color var(--t),border-color var(--t),transform var(--t)}
 .day small{font-size:12px;font-weight:600;color:var(--muted);text-transform:capitalize}
 .day b{font-family:var(--font-display);font-weight:400;font-size:30px;line-height:1}
 .day em{font-style:normal;font-size:11px;color:var(--muted)}
@@ -98,15 +78,10 @@ section{padding:44px 0 8px}
 .day[aria-pressed="true"] small,.day[aria-pressed="true"] em{color:#44444c}
 .day:disabled{opacity:.4;cursor:not-allowed;background:transparent;border-style:dashed}
 
-/* ---------- Horarios ---------- */
+/* ---------- Grilla de horarios (cliente) ---------- */
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:560px){.slots{grid-template-columns:repeat(4,1fr)}}
-.slot{
-  padding:14px 0;border-radius:var(--radius);text-align:center;
-  background:var(--surface);border:1px solid var(--border);
-  font-family:var(--font-display);font-size:26px;letter-spacing:.08em;line-height:1;
-  transition:background var(--t),color var(--t),border-color var(--t),transform var(--t);
-}
+.slot{min-height:54px;border-radius:var(--radius);text-align:center;background:var(--surface);border:1px solid var(--border);font-family:var(--font-display);font-size:26px;letter-spacing:.08em;line-height:1;transition:background var(--t),color var(--t),border-color var(--t),transform var(--t)}
 .slot:hover:not(:disabled){border-color:var(--muted)}
 .slot:active:not(:disabled){transform:scale(.97)}
 .slot[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -117,35 +92,19 @@ section{padding:44px 0 8px}
 .legend i.busy{background:transparent;border-style:dashed}
 
 /* ---------- Formulario ---------- */
-.form{
-  margin-top:26px;background:var(--surface);border:1px solid var(--border);
-  border-radius:14px;padding:18px;
-  transition:opacity var(--t),transform var(--t);
-}
+.form{margin-top:26px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;transition:opacity var(--t),transform var(--t)}
 .form[data-locked="true"]{opacity:.45;pointer-events:none;transform:translateY(4px)}
 .form h3{font-size:28px;margin-bottom:12px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
-.field input{
-  width:100%;padding:14px;border-radius:8px;background:var(--surface-2);
-  border:1px solid var(--border);font-size:16px; /* 16px evita zoom en iOS */
-  transition:border-color var(--t);
-}
+.field input{width:100%;min-height:48px;padding:12px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);font-size:16px;transition:border-color var(--t)}
 .field input:focus{outline:0;border-color:var(--text)}
-.field.invalid input{border-color:#d4d4d8}
-.field .err{display:none;font-size:13px;margin-top:6px;color:var(--text)}
+.field.invalid input{border-color:var(--text);border-style:dashed}
+.field .err{display:none;font-size:13px;margin-top:6px}
 .field.invalid .err{display:block}
-.summary{
-  background:var(--bg);border:1px dashed var(--border);border-radius:8px;
-  padding:12px 14px;margin:6px 0 16px;font-size:15px;color:var(--muted);
-}
+.summary{background:var(--bg);border:1px dashed var(--border);border-radius:8px;padding:12px 14px;margin:6px 0 16px;font-size:15px;color:var(--muted)}
 .summary strong{color:var(--text);font-weight:600}
-.btn{
-  display:block;width:100%;padding:16px;border-radius:var(--radius);
-  background:var(--text);color:var(--bg);text-align:center;text-decoration:none;
-  font-family:var(--font-display);font-size:24px;letter-spacing:.1em;line-height:1;
-  transition:background var(--t),transform var(--t),opacity var(--t);
-}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 16px;border-radius:var(--radius);background:var(--text);color:var(--bg);text-align:center;text-decoration:none;font-family:var(--font-display);font-size:24px;letter-spacing:.1em;line-height:1;transition:background var(--t),transform var(--t),opacity var(--t)}
 .btn:hover:not(:disabled){background:#fff}
 .btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
@@ -155,107 +114,104 @@ section{padding:44px 0 8px}
 /* ---------- Galería ---------- */
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:560px){.gallery{grid-template-columns:repeat(4,1fr)}}
-.cut{
-  position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;
-  background:var(--surface-2);border:1px solid var(--border);
-  transition:transform var(--t),border-color var(--t);
-}
+.cut{position:relative;aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:var(--surface-2);border:1px solid var(--border);transition:transform var(--t),border-color var(--t)}
 .cut:hover{border-color:var(--muted)}
 .cut:active{transform:scale(.98)}
 .cut img,.ph{width:100%;height:100%;object-fit:cover;transition:transform 250ms ease}
 .cut:hover img,.cut:hover .ph{transform:scale(1.04)}
-/* Bloque limpio que se muestra mientras no haya foto real */
-.ph{
-  display:grid;place-items:center;
-  background:repeating-linear-gradient(135deg,#1F1F24 0 14px,#1a1a1f 14px 28px);
-  font-family:var(--font-display);font-size:64px;color:#3a3a42;letter-spacing:.05em;
-}
-.cut .tag{
-  position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;text-align:left;
-  background:linear-gradient(transparent,rgba(13,13,15,.9));
-  font-family:var(--font-display);font-size:24px;letter-spacing:.1em;
-}
+.ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1F1F24 0 14px,#1a1a1f 14px 28px);font-family:var(--font-display);font-size:64px;color:#3a3a42}
+.cut .tag{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;text-align:left;background:linear-gradient(transparent,rgba(13,13,15,.9));font-family:var(--font-display);font-size:24px;letter-spacing:.1em}
 
-/* ---------- Footer ---------- */
+/* ---------- Panel de la barbería ---------- */
+.stats{display:flex;gap:8px;margin:16px 0 4px}
+.stats div{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+.stats b{display:block;font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1}
+.stats span{font-size:12px;color:var(--muted)}
+.agenda{list-style:none;padding:0;display:grid;gap:8px;margin-top:14px}
+.fila{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;transition:border-color var(--t),background var(--t)}
+.fila .hora{font-family:var(--font-display);font-size:28px;line-height:1;letter-spacing:.06em}
+.fila .hora small{display:block;font-family:var(--font-body);font-size:12px;color:var(--muted);letter-spacing:0;margin-top:2px}
+.fila .info{min-width:0}
+.fila .info b{display:block;font-weight:600;overflow-wrap:anywhere}
+.fila .info span{display:block;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.fila .info a{color:var(--muted)}
+.fila.libre .info b{color:var(--muted);font-weight:500}
+.fila.reservado{border-color:var(--muted)}
+.fila.bloqueado{background:transparent;border-style:dashed}
+.fila.bloqueado .info b{color:var(--muted)}
+.mini{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);font-weight:600;font-size:14px;transition:background var(--t),color var(--t),transform var(--t)}
+.mini:hover{background:var(--text);color:var(--bg)}
+.mini:active{transform:scale(.97)}
+.mini:disabled{opacity:.4}
+
 footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:14px;text-align:center}
 
 /* ==========================================================
-   5. MODALES (lightbox + confirmación)
+   5. MODALES
    ========================================================== */
-.overlay{
-  position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;
-  background:rgba(0,0,0,.78);
-  opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t);
-}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.78);opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t)}
 .overlay.open{opacity:1;visibility:visible}
-.dialog{
-  width:100%;max-width:420px;max-height:92vh;overflow:auto;
-  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;
-  transform:translateY(12px) scale(.98);transition:transform 250ms ease;
-}
+.dialog{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;transform:translateY(12px) scale(.98);transition:transform 250ms ease}
 .overlay.open .dialog{transform:none}
-.dialog .close{
-  float:right;width:36px;height:36px;border-radius:50%;background:var(--surface-2);
-  font-size:20px;line-height:1;transition:background var(--t);
-}
+.dialog .close{float:right;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:50%;background:var(--surface-2);font-size:22px;line-height:1;transition:background var(--t)}
 .dialog .close:hover{background:var(--border)}
 .lightbox-img{aspect-ratio:3/4;border-radius:10px;overflow:hidden;margin:10px 0 14px;background:var(--surface-2)}
 .lightbox-img img,.lightbox-img .ph{width:100%;height:100%;object-fit:cover}
 .lightbox-title{font-size:38px;line-height:1;margin-bottom:12px}
-
 .ticket{margin:14px 0 18px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
 .ticket div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:15px}
 .ticket div:last-child{border-bottom:0}
 .ticket span{color:var(--muted)}
-.ticket b{font-weight:600;text-align:right}
+.ticket b{font-weight:600;text-align:right;overflow-wrap:anywhere}
 .ticket .big{font-family:var(--font-display);font-weight:400;font-size:26px;letter-spacing:.08em;line-height:1.1}
-.check{
-  width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);
-  display:grid;place-items:center;font-size:28px;margin-bottom:12px;
-}
+.check{width:52px;height:52px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:28px;margin-bottom:12px}
 
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 
 <body>
 
+<!-- data-solo="cliente" | "barberia": el JS elimina del DOM lo que no corresponde al modo actual -->
+
 <!-- ================= HEADER ================= -->
 <header class="site-header">
   <div class="wrap">
-    <a class="brand display" href="#top" style="color:inherit;text-decoration:none">Navaja &amp; Co.</a>
-    <nav class="nav" aria-label="Principal">
+    <a class="brand display" href="#top">Enzo Style Cuts</a>
+    <nav class="nav" aria-label="Principal" data-solo="cliente">
       <a href="#cortes">Cortes</a>
       <a href="#reservar" class="primary">Reservar</a>
     </nav>
   </div>
+  <div class="banner" data-solo="barberia">
+    <div class="wrap">
+      <strong>MODO BARBERÍA · ENZO STYLE CUTS</strong>
+      <a id="volver-cliente" href="./">Vista cliente</a>
+    </div>
+  </div>
 </header>
 
 <main id="top">
-  <!-- ================= HERO ================= -->
-  <div class="wrap hero">
-    <h1 class="display">Barbería<br>sin vueltas.</h1>
+
+  <!-- ============ MODO CLIENTE ============ -->
+  <div class="wrap hero" data-solo="cliente">
+    <h1 class="display">Enzo<br>Style Cuts</h1>
     <p>Elegí día y horario, dejá tu nombre y listo. Sin registros.</p>
     <p class="hours">LUN A SÁB · 13:00 A 22:00 HS</p>
   </div>
 
-  <!-- ================= SECCIÓN 1: RESERVA ================= -->
-  <section id="reservar">
+  <section id="reservar" data-solo="cliente">
     <div class="wrap">
       <h2 class="section-title display">Reservá tu turno</h2>
       <p class="section-sub">Turnos de 45 minutos. Domingos cerrado.</p>
 
       <p class="step-label">1. Elegí el día</p>
-      <div class="days" id="days" role="group" aria-label="Días disponibles"></div>
+      <div class="days" id="dias-cliente" role="group" aria-label="Días disponibles"></div>
 
       <p class="step-label">2. Elegí el horario</p>
       <div class="slots" id="slots" role="group" aria-label="Horarios disponibles"></div>
       <div class="legend">
-        <span><i></i>Disponible</span>
-        <span><i class="sel"></i>Elegido</span>
-        <span><i class="busy"></i>Ocupado</span>
+        <span><i></i>Disponible</span><span><i class="sel"></i>Elegido</span><span><i class="busy"></i>Ocupado</span>
       </div>
 
       <form class="form" id="form" data-locked="true" novalidate>
@@ -276,20 +232,30 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--border);co
     </div>
   </section>
 
-  <!-- ================= SECCIÓN 2: GALERÍA ================= -->
-  <section id="cortes">
+  <section id="cortes" data-solo="cliente">
     <div class="wrap">
       <h2 class="section-title display">Cortes</h2>
       <p class="section-sub">Tocá una foto para verla y reservar ese estilo.</p>
       <div class="gallery" id="gallery"></div>
     </div>
   </section>
+
+  <!-- ============ MODO BARBERÍA ============ -->
+  <section id="panel" data-solo="barberia">
+    <div class="wrap">
+      <h2 class="section-title display">Agenda</h2>
+      <p class="section-sub">Turnos del día. Cancelá una reserva o bloqueá horarios libres.</p>
+      <div class="days" id="dias-admin" role="group" aria-label="Días"></div>
+      <div class="stats" id="stats"></div>
+      <ul class="agenda" id="agenda" aria-live="polite"></ul>
+    </div>
+  </section>
 </main>
 
-<footer><div class="wrap">Navaja &amp; Co. · Lun a Sáb 13:00 a 22:00 hs</div></footer>
+<footer><div class="wrap">Enzo Style Cuts · Lun a Sáb 13:00 a 22:00 hs</div></footer>
 
-<!-- ================= LIGHTBOX ================= -->
-<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+<!-- ================= LIGHTBOX (cliente) ================= -->
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" data-solo="cliente">
   <div class="dialog">
     <button class="close" data-close aria-label="Cerrar">×</button>
     <div class="lightbox-img" id="lb-img"></div>
@@ -298,8 +264,8 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--border);co
   </div>
 </div>
 
-<!-- ================= CONFIRMACIÓN ================= -->
-<div class="overlay" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title">
+<!-- ================= CONFIRMACIÓN (cliente) ================= -->
+<div class="overlay" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title" data-solo="cliente">
   <div class="dialog">
     <button class="close" data-close aria-label="Cerrar">×</button>
     <div class="check" aria-hidden="true">✓</div>
@@ -312,268 +278,340 @@ footer{margin-top:56px;padding:24px 0 40px;border-top:1px solid var(--border);co
 
 <script>
 /* ==========================================================
-   CONFIGURACIÓN — editá acá lo que necesites
+   CONFIGURACIÓN
    ========================================================== */
 const CONFIG = {
-  shopName: 'Navaja & Co.',
-  shopWhatsApp: '',        // Número de la barbería con código de país, sin + ni espacios. Ej: '5493851234567'. Vacío = el cliente elige el contacto.
-  openHour: 13,            // 13:00
-  slotMinutes: 45,         // duración de cada turno
-  slotsPerDay: 12,         // 13:00 → 22:00
-  daysToShow: 14,          // cuántos días hacia adelante mostrar
-  storageKey: 'navaja_reservas_v1'
+  nombre: 'ENZO STYLE CUTS',
+  whatsappBarberia: '',   // Con código de país, sin + ni espacios. Ej: '5493851234567'. Vacío = el cliente elige el contacto.
+  horaApertura: 13,       // 13:00
+  minutosTurno: 45,
+  turnosPorDia: 12,       // 13:00 → 22:00
+  diasAMostrar: 14,
+  dbKey: 'enzo_style_cuts_turnos_v1'
 };
 
-/* Cortes de la galería. Para usar fotos reales, completá `img` con la ruta/URL.
-   Si `img` está vacío se muestra un bloque placeholder limpio. */
-const CUTS = [
-  { name: 'Fade',      img: '' },
-  { name: 'Clásico',   img: '' },
-  { name: 'Mullet',    img: '' },
-  { name: 'Barba',     img: '' },
-  { name: 'Taper',     img: '' },
-  { name: 'Texturado', img: '' },
-  { name: 'Pompadour', img: '' },
-  { name: 'Rapado',    img: '' }
+/* Cortes de la galería. Completá `img` con la ruta/URL de cada foto real. */
+const CORTES = [
+  { nombre: 'Fade',      img: '' }, { nombre: 'Clásico',   img: '' },
+  { nombre: 'Mullet',    img: '' }, { nombre: 'Barba',     img: '' },
+  { nombre: 'Taper',     img: '' }, { nombre: 'Texturado', img: '' },
+  { nombre: 'Pompadour', img: '' }, { nombre: 'Rapado',    img: '' }
 ];
+
+/* ==========================================================
+   MODO (por URL)  →  ?modo=barberia
+   OJO: esto solo cambia la interfaz, NO es seguridad. Cuando
+   conectes una base de datos real, protegé las operaciones de
+   administración (cancelar / bloquear) con login o reglas del
+   servidor, porque cualquiera puede escribir ?modo=barberia.
+   ========================================================== */
+const MODO_BARBERIA = new URLSearchParams(window.location.search).get('modo') === 'barberia';
+
+/* Quita del DOM todo lo que no corresponde al modo actual */
+document.querySelectorAll('[data-solo]').forEach(el => {
+  const permitido = el.dataset.solo === (MODO_BARBERIA ? 'barberia' : 'cliente');
+  if (!permitido) el.remove();
+});
+if (MODO_BARBERIA) {
+  // Enlace de vuelta a la vista cliente: misma página, sin parámetros
+  $('#volver-cliente').href = window.location.pathname;
+}
 
 /* ==========================================================
    UTILIDADES
    ========================================================== */
-const $ = (s, r = document) => r.querySelector(s);
+function $(s, r = document){ return r.querySelector(s); }
 const pad = n => String(n).padStart(2, '0');
-const DAYS_SHORT = ['dom','lun','mar','mié','jue','vie','sáb'];
-const DAYS_LONG  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const MONTHS     = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS_CORTO = ['dom','lun','mar','mié','jue','vie','sáb'];
+const DIAS_LARGO = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
-const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const fmtMinutes = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const claveFecha = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;   // 'YYYY-MM-DD'
+const aHora = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const fechaLarga = d => `${DIAS_LARGO[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+/* Escapa texto que escribió el usuario antes de meterlo en innerHTML */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* Los 12 horarios: [{start:'13:00', end:'13:45', min:780}, …] */
-const SLOTS = Array.from({length: CONFIG.slotsPerDay}, (_, i) => {
-  const min = CONFIG.openHour*60 + i*CONFIG.slotMinutes;
-  return { start: fmtMinutes(min), end: fmtMinutes(min + CONFIG.slotMinutes), min };
+/* Los 12 bloques del día: [{inicio:'13:00', fin:'13:45', min:780}, …] */
+const BLOQUES = Array.from({length: CONFIG.turnosPorDia}, (_, i) => {
+  const min = CONFIG.horaApertura*60 + i*CONFIG.minutosTurno;
+  return { inicio: aHora(min), fin: aHora(min + CONFIG.minutosTurno), min };
 });
+const bloquePorHora = h => BLOQUES.find(b => b.inicio === h);
 
-/* ---------- Persistencia (localStorage) ---------- */
-function loadBookings(){
-  try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)) || {}; }
-  catch { return {}; }
-}
-function saveBooking(key, booking){
-  const all = loadBookings();
-  (all[key] = all[key] || []).push(booking);
-  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(all)); } catch {}
-}
+/* ==========================================================
+   CAPA DE DATOS  (único lugar que toca localStorage)
+   ----------------------------------------------------------
+   Para usar Supabase / Firebase / API propia: reemplazá el
+   cuerpo de las 4 funciones públicas (obtenerTurnosDelDia,
+   crearReserva, cancelarTurno, alternarBloqueoHorario). Ya son
+   `async`, así que la interfaz no cambia.
 
-/* ---------- Horarios ocupados de ejemplo ----------
-   Se generan a partir de la fecha (siempre los mismos para el mismo día)
-   para poder probar la interfaz sin backend. */
-function demoBusy(key){
-  let h = 0;
-  for (const c of key) h = (h*31 + c.charCodeAt(0)) >>> 0;
-  const busy = new Set();
-  const count = 3 + (h % 3);                       // 3 a 5 turnos ocupados
-  for (let i = 0; i < count; i++){
-    h = (h*1103515245 + 12345) >>> 0;
-    busy.add(SLOTS[h % SLOTS.length].start);
+   Un "turno" es:
+   { id, fecha:'YYYY-MM-DD', hora:'13:00',
+     tipo:'reserva' | 'bloqueo',
+     nombre, telefono, estilo }      ← solo en reservas
+   ========================================================== */
+function _leerTodo(){
+  try { return JSON.parse(localStorage.getItem(CONFIG.dbKey)) || []; }
+  catch { return []; }
+}
+function _guardarTodo(lista){
+  try { localStorage.setItem(CONFIG.dbKey, JSON.stringify(lista)); } catch {}
+}
+const _nuevoId = () => 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+/* Datos de ejemplo: solo la primera vez que se abre la página */
+function _sembrarDemo(){
+  if (localStorage.getItem(CONFIG.dbKey) !== null) return;
+  const nombres = ['Lucas Pereyra','Matías Díaz','Joaquín Ruiz','Franco Sosa','Tomás Ledesma','Nicolás Vega'];
+  const estilos = ['Fade','','Mullet','Clásico','','Barba'];
+  const lista = [];
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  for (let i = 0, n = 0; i < 10 && n < 6; i++){
+    const d = new Date(hoy); d.setDate(hoy.getDate() + i);
+    if (d.getDay() === 0) continue;                       // domingo cerrado
+    lista.push({ id:_nuevoId(), fecha:claveFecha(d), hora:BLOQUES[(n*3+1) % 12].inicio, tipo:'reserva',
+                 nombre:nombres[n], telefono:`385 4${pad(n)}${pad(n*7)} 1234`, estilo:estilos[n] });
+    lista.push({ id:_nuevoId(), fecha:claveFecha(d), hora:BLOQUES[(n*5+4) % 12].inicio, tipo:'bloqueo' });
+    n++;
   }
-  return busy;
+  _guardarTodo(lista);
 }
-function busySet(key){
-  const set = demoBusy(key);
-  (loadBookings()[key] || []).forEach(b => set.add(b.start));
-  return set;
+
+/** Devuelve los turnos (reservas y bloqueos) de una fecha 'YYYY-MM-DD'. */
+async function obtenerTurnosDelDia(fecha){
+  return _leerTodo().filter(t => t.fecha === fecha);
+}
+
+/** Crea una reserva. datos = {fecha, hora, nombre, telefono, estilo}. Falla si el bloque ya está ocupado. */
+async function crearReserva(datos){
+  if (!bloquePorHora(datos.hora)) throw new Error('Horario inválido');
+  const lista = _leerTodo();
+  if (lista.some(t => t.fecha === datos.fecha && t.hora === datos.hora)) throw new Error('OCUPADO');
+  const turno = { id:_nuevoId(), tipo:'reserva', estilo:'', ...datos };
+  lista.push(turno); _guardarTodo(lista);
+  return turno;
+}
+
+/** Cancela (libera) un turno por id. El bloque vuelve a estar disponible. */
+async function cancelarTurno(id){
+  _guardarTodo(_leerTodo().filter(t => t.id !== id));
+}
+
+/** Bloquea un bloque libre o desbloquea uno bloqueado. No toca reservas (hay que cancelarlas). */
+async function alternarBloqueoHorario(fecha, hora){
+  const lista = _leerTodo();
+  const existente = lista.find(t => t.fecha === fecha && t.hora === hora);
+  if (existente && existente.tipo === 'reserva') throw new Error('RESERVADO');
+  if (existente){ _guardarTodo(lista.filter(t => t.id !== existente.id)); return { bloqueado:false }; }
+  lista.push({ id:_nuevoId(), fecha, hora, tipo:'bloqueo' }); _guardarTodo(lista);
+  return { bloqueado:true };
 }
 
 /* ==========================================================
-   ESTADO
+   SELECTOR DE DÍAS (lo usan ambos modos)
    ========================================================== */
-const state = { day: null, slot: null, style: null };
-const days = [];   // [{date, key, closed}]
-
-/* ==========================================================
-   DÍAS
-   ========================================================== */
-function buildDays(){
-  const today = new Date(); today.setHours(0,0,0,0);
-  for (let i = 0; i < CONFIG.daysToShow; i++){
-    const date = new Date(today); date.setDate(today.getDate() + i);
-    days.push({ date, key: dateKey(date), closed: date.getDay() === 0 });
+function crearSelectorDias(contenedor, alElegir){
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const dias = [];
+  for (let i = 0; i < CONFIG.diasAMostrar; i++){
+    const date = new Date(hoy); date.setDate(hoy.getDate() + i);
+    dias.push({ date, clave: claveFecha(date), cerrado: date.getDay() === 0 });
   }
-  const wrap = $('#days');
-  days.forEach((d, i) => {
+  dias.forEach((d, i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'day'; b.disabled = d.closed;
-    b.setAttribute('aria-pressed','false');
-    b.innerHTML = `<small>${i === 0 ? 'hoy' : DAYS_SHORT[d.date.getDay()]}</small>
-                   <b>${d.date.getDate()}</b>
-                   <em>${d.closed ? 'cerrado' : MONTHS[d.date.getMonth()]}</em>`;
-    b.addEventListener('click', () => selectDay(i));
-    wrap.appendChild(b);
+    b.type = 'button'; b.className = 'day'; b.disabled = d.cerrado;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<small>${i === 0 ? 'hoy' : DIAS_CORTO[d.date.getDay()]}</small><b>${d.date.getDate()}</b><em>${d.cerrado ? 'cerrado' : MESES[d.date.getMonth()]}</em>`;
+    b.addEventListener('click', () => elegir(i));
+    contenedor.appendChild(b);
   });
-}
-function selectDay(i){
-  state.day = days[i]; state.slot = null;
-  document.querySelectorAll('.day').forEach((el, idx) => el.setAttribute('aria-pressed', idx === i));
-  renderSlots(); updateUI();
+  function elegir(i){
+    contenedor.querySelectorAll('.day').forEach((el, k) => el.setAttribute('aria-pressed', k === i));
+    alElegir(dias[i]);
+  }
+  const primero = dias.findIndex(d => !d.cerrado);     // primer día hábil preseleccionado
+  if (primero >= 0) elegir(primero);
 }
 
 /* ==========================================================
-   HORARIOS
+   MODO CLIENTE
    ========================================================== */
-function renderSlots(){
-  const wrap = $('#slots'); wrap.innerHTML = '';
-  const busy = state.day ? busySet(state.day.key) : new Set();
-  const now = new Date();
-  const isToday = state.day && state.day.key === dateKey(now);
-  const nowMin = now.getHours()*60 + now.getMinutes();
+function iniciarCliente(){
+  const state = { dia: null, bloque: null, estilo: '' };
+  const form = $('#form'), nameIn = $('#name'), phoneIn = $('#phone');
 
-  SLOTS.forEach(s => {
+  /* ---------- Horarios ---------- */
+  async function renderSlots(){
+    const wrap = $('#slots');
+    const turnos = await obtenerTurnosDelDia(state.dia.clave);
+    const ocupados = new Set(turnos.map(t => t.hora));   // reservas y bloqueos se ven igual: "ocupado"
+    const ahora = new Date();
+    const esHoy = state.dia.clave === claveFecha(ahora);
+    const minAhora = ahora.getHours()*60 + ahora.getMinutes();
+
+    wrap.innerHTML = '';
+    BLOQUES.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'slot'; btn.textContent = b.inicio;
+      btn.disabled = ocupados.has(b.inicio) || (esHoy && b.min <= minAhora);
+      btn.setAttribute('aria-pressed', state.bloque?.inicio === b.inicio);
+      btn.addEventListener('click', () => { state.bloque = b; renderSlots(); actualizarUI(); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---------- Resumen + formulario ---------- */
+  function actualizarUI(){
+    const listo = state.dia && state.bloque;
+    form.dataset.locked = !listo;
+    $('#confirm').disabled = !listo;
+    $('#summary').innerHTML = listo
+      ? `<strong>${fechaLarga(state.dia.date)}</strong> · ${state.bloque.inicio} a ${state.bloque.fin} hs` +
+        (state.estilo ? `<br>Estilo: <strong>${esc(state.estilo)}</strong>` : '')
+      : 'Elegí un día y un horario para ver el resumen.';
+  }
+
+  const nombreValido   = v => v.trim().split(/\s+/).filter(w => w.length >= 2).length >= 2;
+  const telefonoValido = v => /^\d{8,15}$/.test(v.replace(/[\s\-().+]/g, ''));
+  const marcar = (sel, malo) => $(sel).classList.toggle('invalid', malo);
+  nameIn.addEventListener('input',  () => marcar('#f-name', false));
+  phoneIn.addEventListener('input', () => marcar('#f-phone', false));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!state.dia || !state.bloque) return;
+    const okN = nombreValido(nameIn.value), okT = telefonoValido(phoneIn.value);
+    marcar('#f-name', !okN); marcar('#f-phone', !okT);
+    if (!okN) return nameIn.focus();
+    if (!okT) return phoneIn.focus();
+
+    try {
+      const turno = await crearReserva({
+        fecha: state.dia.clave, hora: state.bloque.inicio,
+        nombre: nameIn.value.trim(), telefono: phoneIn.value.trim(), estilo: state.estilo
+      });
+      mostrarConfirmacion(turno, state.dia.date, state.bloque);
+      state.bloque = null; state.estilo = ''; form.reset();
+    } catch {
+      state.bloque = null;                       // alguien se lo llevó antes
+      alert('Ese horario se acaba de ocupar. Elegí otro.');
+    }
+    renderSlots(); actualizarUI();
+  });
+
+  /* ---------- Confirmación ---------- */
+  function mostrarConfirmacion(t, date, b){
+    const filas = [['Día', fechaLarga(date)], ['Horario', `<span class="big">${b.inicio} A ${b.fin}</span>`],
+                   ['Nombre', esc(t.nombre)], ['Teléfono', esc(t.telefono)]];
+    if (t.estilo) filas.push(['Estilo', esc(t.estilo)]);
+    $('#ticket').innerHTML = filas.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+    const msg = `Hola ${CONFIG.nombre}! Reservé un turno:\n📅 ${fechaLarga(date)}\n🕒 ${b.inicio} a ${b.fin} hs\n👤 ${t.nombre}\n📞 ${t.telefono}` +
+                (t.estilo ? `\n✂️ Estilo: ${t.estilo}` : '');
+    $('#wa').href = `https://wa.me/${CONFIG.whatsappBarberia}?text=${encodeURIComponent(msg)}`;
+    abrirModal('#done');
+  }
+
+  /* ---------- Galería + lightbox ---------- */
+  const media = c => c.img ? `<img src="${esc(c.img)}" alt="Corte ${esc(c.nombre)}" loading="lazy">`
+                           : `<div class="ph" aria-hidden="true">${esc(c.nombre[0])}</div>`;
+  let corteActual = null;
+  CORTES.forEach(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'slot'; b.textContent = s.start;
-    const past = isToday && s.min <= nowMin;              // ya pasó hoy
-    b.disabled = !state.day || busy.has(s.start) || past;
-    b.setAttribute('aria-pressed', state.slot === s.start);
-    if (busy.has(s.start)) b.title = 'Ocupado';
-    b.addEventListener('click', () => { state.slot = s; renderSlots(); updateUI(); });
-    wrap.appendChild(b);
+    b.type = 'button'; b.className = 'cut'; b.setAttribute('aria-label', `Ver corte ${c.nombre}`);
+    b.innerHTML = `${media(c)}<span class="tag display">${esc(c.nombre)}</span>`;
+    b.addEventListener('click', () => {
+      corteActual = c;
+      $('#lb-img').innerHTML = media(c); $('#lb-title').textContent = c.nombre;
+      abrirModal('#lightbox');
+    });
+    $('#gallery').appendChild(b);
   });
-}
-
-/* ==========================================================
-   FORMULARIO + RESUMEN
-   ========================================================== */
-const form = $('#form'), nameIn = $('#name'), phoneIn = $('#phone');
-
-const longDate = d => `${DAYS_LONG[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
-
-function updateUI(){
-  const ready = state.day && state.slot;
-  form.dataset.locked = !ready;
-  $('#confirm').disabled = !ready;
-  $('#summary').innerHTML = ready
-    ? `<strong>${longDate(state.day.date)}</strong> · ${state.slot.start} a ${state.slot.end} hs` +
-      (state.style ? `<br>Estilo: <strong>${state.style}</strong>` : '')
-    : 'Elegí un día y un horario para ver el resumen.';
-}
-
-/* Validación básica */
-const validName  = v => v.trim().split(/\s+/).filter(w => w.length >= 2).length >= 2;
-const validPhone = v => { const n = v.replace(/[\s\-().+]/g,''); return /^\d{8,15}$/.test(n); };
-
-function setInvalid(id, bad){ $(id).classList.toggle('invalid', bad); }
-nameIn.addEventListener('input',  () => setInvalid('#f-name', false));
-phoneIn.addEventListener('input', () => setInvalid('#f-phone', false));
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!state.day || !state.slot) return;
-
-  const okName = validName(nameIn.value), okPhone = validPhone(phoneIn.value);
-  setInvalid('#f-name', !okName); setInvalid('#f-phone', !okPhone);
-  if (!okName) return nameIn.focus();
-  if (!okPhone) return phoneIn.focus();
-
-  // Evita doble reserva si el horario se ocupó mientras tanto
-  if (busySet(state.day.key).has(state.slot.start)) { renderSlots(); return; }
-
-  const booking = {
-    start: state.slot.start, end: state.slot.end,
-    name: nameIn.value.trim(), phone: phoneIn.value.trim(),
-    style: state.style || ''
-  };
-  saveBooking(state.day.key, booking);
-  showConfirmation(booking, state.day.date);
-
-  // Reinicia el flujo
-  state.slot = null; state.style = null; form.reset();
-  renderSlots(); updateUI();
-});
-
-/* ==========================================================
-   CONFIRMACIÓN
-   ========================================================== */
-function showConfirmation(b, date){
-  const rows = [
-    ['Día', longDate(date)],
-    ['Horario', `<span class="big">${b.start} A ${b.end}</span>`],
-    ['Nombre', b.name],
-    ['Teléfono', b.phone]
-  ];
-  if (b.style) rows.push(['Estilo', b.style]);
-  $('#ticket').innerHTML = rows.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
-
-  const msg = `Hola ${CONFIG.shopName}! Reservé un turno:\n` +
-    `📅 ${longDate(date)}\n🕒 ${b.start} a ${b.end} hs\n👤 ${b.name}\n📞 ${b.phone}` +
-    (b.style ? `\n✂️ Estilo: ${b.style}` : '');
-  $('#wa').href = `https://wa.me/${CONFIG.shopWhatsApp}?text=${encodeURIComponent(msg)}`;
-  openModal('#done');
-}
-
-/* ==========================================================
-   GALERÍA + LIGHTBOX
-   ========================================================== */
-function mediaHTML(c){
-  return c.img
-    ? `<img src="${c.img}" alt="Corte ${c.name}" loading="lazy">`
-    : `<div class="ph" aria-hidden="true">${c.name[0]}</div>`;
-}
-function buildGallery(){
-  const g = $('#gallery');
-  CUTS.forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'cut';
-    b.setAttribute('aria-label', `Ver corte ${c.name}`);
-    b.innerHTML = `${mediaHTML(c)}<span class="tag display">${c.name}</span>`;
-    b.addEventListener('click', () => openLightbox(c));
-    g.appendChild(b);
+  $('#lb-book').addEventListener('click', () => {
+    state.estilo = corteActual.nombre;
+    cerrarModales(); actualizarUI();
+    setTimeout(() => $('#reservar').scrollIntoView({ behavior: 'smooth' }), 220);
   });
+
+  /* ---------- Arranque ---------- */
+  crearSelectorDias($('#dias-cliente'), dia => { state.dia = dia; state.bloque = null; renderSlots(); actualizarUI(); });
 }
-let currentCut = null;
-function openLightbox(c){
-  currentCut = c;
-  $('#lb-img').innerHTML = mediaHTML(c);
-  $('#lb-title').textContent = c.name;
-  openModal('#lightbox');
-}
-$('#lb-book').addEventListener('click', () => {
-  state.style = currentCut.name;
-  closeModals();
-  updateUI();
-  // Lleva al selector de turnos
-  setTimeout(() => $('#reservar').scrollIntoView({ behavior: 'smooth' }), 220);
-});
 
 /* ==========================================================
-   MODALES — abrir / cerrar
+   MODO BARBERÍA
    ========================================================== */
-let lastFocus = null;
-function openModal(sel){
-  lastFocus = document.activeElement;
-  const m = $(sel); m.classList.add('open');
-  document.body.style.overflow = 'hidden';
+function iniciarBarberia(){
+  let diaActual = null;
+
+  async function renderAgenda(){
+    const turnos = await obtenerTurnosDelDia(diaActual.clave);
+    const porHora = Object.fromEntries(turnos.map(t => [t.hora, t]));
+    let nRes = 0, nBlo = 0;
+
+    $('#agenda').innerHTML = BLOQUES.map(b => {
+      const t = porHora[b.inicio];
+      const hora = `<div class="hora">${b.inicio}<small>a ${b.fin}</small></div>`;
+      if (!t) return `<li class="fila libre">${hora}
+        <div class="info"><b>Libre</b></div>
+        <div class="acciones"><button class="mini" data-accion="bloquear" data-hora="${b.inicio}">Bloquear</button></div></li>`;
+      if (t.tipo === 'bloqueo'){ nBlo++; return `<li class="fila bloqueado">${hora}
+        <div class="info"><b>Bloqueado</b><span>No disponible para clientes</span></div>
+        <div class="acciones"><button class="mini" data-accion="bloquear" data-hora="${b.inicio}">Desbloquear</button></div></li>`; }
+      nRes++;
+      const tel = t.telefono.replace(/[^\d+]/g, '');
+      return `<li class="fila reservado">${hora}
+        <div class="info"><b>${esc(t.nombre)}</b>
+          <span><a href="tel:${esc(tel)}">${esc(t.telefono)}</a>${t.estilo ? ' · ' + esc(t.estilo) : ''}</span></div>
+        <div class="acciones"><button class="mini" data-accion="cancelar" data-id="${esc(t.id)}">Cancelar</button></div></li>`;
+    }).join('');
+
+    $('#stats').innerHTML =
+      `<div><b>${nRes}</b><span>Reservados</span></div>` +
+      `<div><b>${nBlo}</b><span>Bloqueados</span></div>` +
+      `<div><b>${CONFIG.turnosPorDia - nRes - nBlo}</b><span>Libres</span></div>`;
+  }
+
+  /* Un solo listener para todos los botones de la agenda */
+  $('#agenda').addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-accion]'); if (!btn) return;
+    btn.disabled = true;
+    try {
+      if (btn.dataset.accion === 'cancelar'){
+        if (!confirm('¿Cancelar este turno? El horario volverá a quedar disponible.')){ btn.disabled = false; return; }
+        await cancelarTurno(btn.dataset.id);
+      } else {
+        await alternarBloqueoHorario(diaActual.clave, btn.dataset.hora);
+      }
+    } catch (err) { alert('No se pudo completar la acción.'); }
+    renderAgenda();
+  });
+
+  crearSelectorDias($('#dias-admin'), dia => { diaActual = dia; renderAgenda(); });
+}
+
+/* ==========================================================
+   MODALES (solo existen en modo cliente)
+   ========================================================== */
+let ultimoFoco = null;
+function abrirModal(sel){
+  ultimoFoco = document.activeElement;
+  const m = $(sel); m.classList.add('open'); document.body.style.overflow = 'hidden';
   setTimeout(() => m.querySelector('.close')?.focus(), 50);
 }
-function closeModals(){
+function cerrarModales(){
   document.querySelectorAll('.overlay.open').forEach(m => m.classList.remove('open'));
-  document.body.style.overflow = '';
-  lastFocus?.focus?.();
+  document.body.style.overflow = ''; ultimoFoco?.focus?.();
 }
-document.querySelectorAll('.overlay').forEach(o => {
-  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) closeModals(); });
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+document.querySelectorAll('.overlay').forEach(o =>
+  o.addEventListener('click', e => { if (e.target === o || e.target.closest('[data-close]')) cerrarModales(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarModales(); });
 
 /* ==========================================================
    INICIO
    ========================================================== */
-buildDays();
-buildGallery();
-renderSlots();
-// Selecciona automáticamente el primer día hábil para ahorrar un toque
-const first = days.findIndex(d => !d.closed);
-if (first >= 0) selectDay(first);
+_sembrarDemo();
+MODO_BARBERIA ? iniciarBarberia() : iniciarCliente();
 </script>
 </body>
 </html>
