@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,20 +16,21 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Barlow',system-ui,sans-serif;font-weight:400;line-height:1.45;min-height:100vh;
-  background-image:radial-gradient(900px 420px at 50% -120px,rgba(250,204,21,.07),transparent 70%);
+  background-image:radial-gradient(900px 420px at 50% -120px,rgba(250,204,21,.06),transparent 70%);
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px}
-h1,h2,.bebas{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.04em}
+h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.04em}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--y);outline-offset:2px}
 
 /* Encabezado */
 header{text-align:center;padding:26px 0 18px}
 header h1{font-size:clamp(40px,12vw,58px);line-height:1;letter-spacing:.06em}
-header p{font-family:'Bebas Neue';font-size:clamp(24px,7vw,32px);letter-spacing:.08em;color:var(--txt);margin-top:6px}
+header p{font-family:'Bebas Neue';font-size:clamp(24px,7vw,32px);letter-spacing:.08em;margin-top:6px}
 header p span{color:var(--y)}
 .badge{display:inline-block;margin-top:14px;padding:7px 14px;border:1px solid var(--y);border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.08em}
-.vol{display:block;margin-top:10px;color:var(--mut);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.vol{display:block;margin-top:10px;color:var(--mut);font-size:14px;text-underline-offset:3px}
 
 /* Progreso */
 .prog{display:flex;gap:6px;margin:6px 0 18px}
@@ -47,27 +47,38 @@ header p span{color:var(--y)}
 .paso.on{display:block;animation:in .45s var(--ease)}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 h2{font-size:32px;margin-bottom:14px}
+.hint{color:var(--mut);font-size:15px;margin-bottom:16px}
 
 /* Botones */
-.btn{width:100%;padding:17px 20px;border-radius:14px;background:var(--txt);color:var(--bg);font-weight:600;font-size:17px;letter-spacing:.02em;
+.btn{display:block;width:100%;padding:17px 20px;border-radius:14px;background:var(--txt);color:var(--bg);font-weight:600;font-size:17px;text-align:center;text-decoration:none;
   transition:transform .15s var(--ease),box-shadow .3s,opacity .2s}
 .btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn.pulso:not(:disabled){animation:pulso 2.6s ease-in-out infinite}
+.btn.pulso{animation:pulso 2.6s ease-in-out infinite}
 @keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 22px 2px rgba(250,204,21,.28)}}
 .btn.sec{background:var(--s2);color:var(--txt);border:1px solid var(--line)}
 
-/* Servicios */
-.op{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:12px;
+/* Inicio */
+.inicio{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin-bottom:16px}
+.inicio ul{list-style:none;margin:0 0 20px}
+.inicio li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inicio li:last-child{border:0}
+.inicio li span{color:var(--mut)}
+.inicio li b{font-weight:600}
+
+/* Tarjetas de servicio */
+.card{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:12px;
   transition:transform .15s var(--ease),border-color .25s,background .25s}
-.op:hover{border-color:#44444d;background:var(--s2)}
-.op:active{transform:scale(.975);border-color:var(--y)}
-.op b{display:block;font-weight:600;font-size:18px}
-.op small{color:var(--mut);font-size:14px}
-.precio{font-family:'Bebas Neue';font-size:34px;letter-spacing:.04em}
+.card:hover{border-color:#44444d;background:var(--s2)}
+.card:active{transform:scale(.975);border-color:var(--y)}
+.card .r{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-size:30px;line-height:1.05}
+.card .precio{font-family:'Bebas Neue';font-size:38px;letter-spacing:.04em;line-height:1}
+.card p{color:var(--mut);font-size:14px;margin-top:6px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mut)}
+.card .meta b{color:var(--txt);font-weight:600}
 
 /* Días */
-.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -18px 8px;padding-inline:18px;scrollbar-width:none;scroll-snap-type:x proximity}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 12px;margin:0 -18px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
 .dias::-webkit-scrollbar{display:none}
 .dia{flex:0 0 64px;scroll-snap-align:start;text-align:center;padding:10px 0;border-radius:14px;background:var(--s1);border:1px solid var(--line);transition:transform .15s,border-color .25s,background .25s}
 .dia small{display:block;color:var(--mut);font-size:12px;font-weight:500;text-transform:capitalize}
@@ -85,42 +96,56 @@ h2{font-size:32px;margin-bottom:14px}
 .hora .e{font-size:13px;font-weight:500;color:var(--mut)}
 .hora.libre:hover{border-color:#55555e}
 .hora.libre:active{transform:scale(.97)}
-.hora.libre .e::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--txt);margin-right:7px;opacity:.6}
+.hora .e::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--txt);opacity:.6}
 .hora.ocu{opacity:.4;cursor:not-allowed;background:transparent;border-style:dashed}
+.hora.ocu .e::before{display:none}
 .hora.ocu .h{text-decoration:line-through}
 .hora.sel{background:var(--txt);color:var(--bg);border-color:var(--y);box-shadow:inset 4px 0 0 var(--y)}
-.hora.sel .e{color:#333}.hora.sel .e::before{background:var(--y)!important;opacity:1!important}
-.hint{color:var(--mut);font-size:14px;margin-bottom:12px}
+.hora.sel .e{color:#333}.hora.sel .e::before{background:var(--y);opacity:1}
 
 /* Formulario */
 .resumen{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:18px}
 .resumen div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .resumen div:last-child{border:0}
 .resumen span{color:var(--mut)}.resumen b{font-weight:600;text-align:right}
-.resumen .tot b{font-family:'Bebas Neue';font-size:28px;letter-spacing:.04em;font-weight:400}
+.resumen .tot b{font-family:'Bebas Neue';font-size:30px;letter-spacing:.04em;font-weight:400}
 label{display:block;font-size:14px;font-weight:500;margin:0 0 6px;color:var(--mut)}
 input{width:100%;padding:15px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
 input:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.14)}
 input.err{border-color:#e5484d}
 .campo{margin-bottom:14px}
 .msg{color:#ff8a8f;font-size:13px;min-height:18px;margin-top:5px}
-.ok{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.desplegable{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .5s}
+.desplegable.abierto{grid-template-rows:1fr;opacity:1}
+.desplegable>div{overflow:hidden}
+.ok{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;margin-top:6px}
 .ok h2{margin-bottom:8px}
 .ok a{color:var(--y)}
 
+/* Bloques informativos */
+.info{margin-top:34px;display:grid;gap:12px}
+.bloque{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
+.bloque h3{font-size:26px;margin-bottom:10px}
+.bloque dl{display:grid;grid-template-columns:1fr auto;gap:0}
+.bloque dt,.bloque dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bloque dt{color:var(--mut)}.bloque dd{font-weight:600;text-align:right}
+.bloque dt:nth-last-of-type(1),.bloque dd:last-of-type{border:0}
+.bloque p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.pie{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+
 /* Modo barbería */
-.fila{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;justify-content:space-between;transition:border-color .25s}
+.fila{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .fila .h{font-family:'Bebas Neue';font-size:28px;letter-spacing:.06em;min-width:64px}
-.fila .info{flex:1;min-width:0;font-size:14px}
-.fila .info b{display:block;font-weight:600;font-size:15px}
-.fila .info a{color:var(--mut)}
+.fila .inf{flex:1;min-width:0;font-size:14px}
+.fila .inf b{display:block;font-weight:600;font-size:15px}
+.fila .inf a{color:var(--mut)}
 .fila.bloq{border-style:dashed;opacity:.7}
 .fila.res{border-color:#44444d}
 .mini{padding:9px 12px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap;transition:transform .12s,border-color .2s}
 .mini:active{transform:scale(.94)}.mini:hover{border-color:var(--y)}
 .stats{display:flex;gap:10px;margin:4px 0 14px}
 .stats div{flex:1;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stats b{display:block;font-family:'Bebas Neue';font-size:30px;font-weight:400;letter-spacing:.04em;line-height:1.1}
+.stats b{display:block;font-family:'Bebas Neue';font-size:28px;font-weight:400;letter-spacing:.04em;line-height:1.1}
 .stats small{color:var(--mut);font-size:12px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -138,39 +163,63 @@ input.err{border-color:#e5484d}
   </header>
 
   <!-- ===== CLIENTE ===== -->
-  <main id="cliente">
-    <div class="top"><button class="back" id="btnAtras" hidden>← Volver</button><span class="paso-n" id="pasoN"></span></div>
-    <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+  <div id="cliente">
+    <main>
+      <div class="top"><button class="back" id="btnAtras" hidden>← Volver</button><span class="paso-n" id="pasoN"></span></div>
+      <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
 
-    <section class="paso" id="p1">
-      <h2>Tu próximo corte</h2>
-      <p class="hint">Elegí servicio, día y horario en menos de un minuto.</p>
-      <button class="btn pulso" id="btnEmpezar">Reservar turno</button>
-    </section>
+      <section class="paso" id="p1">
+        <div class="inicio">
+          <ul>
+            <li><span>Corte</span><b>$15.000</b></li>
+            <li><span>Corte + Barba</span><b>$17.000</b></li>
+            <li><span>Atención</span><b>Lun a Sáb · 09 a 21 hs</b></li>
+          </ul>
+          <button class="btn pulso" id="btnEmpezar">Reservar turno</button>
+        </div>
+      </section>
 
-    <section class="paso" id="p2">
-      <h2>¿Qué querés reservar?</h2>
-      <div id="servicios"></div>
-    </section>
+      <section class="paso" id="p2">
+        <h2>¿Qué querés reservar?</h2>
+        <div id="servicios"></div>
+      </section>
 
-    <section class="paso" id="p3">
-      <h2>Elegí día y horario</h2>
-      <p class="hint">Lunes a sábado, de 09:00 a 21:00 hs. Turnos de 30 minutos.</p>
-      <div class="dias" id="dias"></div>
-      <div class="horas" id="horas"></div>
-    </section>
+      <section class="paso" id="p3">
+        <h2>Elegí día y horario</h2>
+        <p class="hint">Lunes a sábado, turnos de 30 minutos.</p>
+        <div class="dias" id="dias"></div>
+        <div class="horas" id="horas"></div>
+      </section>
 
-    <section class="paso" id="p4">
-      <h2>Tus datos</h2>
-      <div class="resumen" id="resumen"></div>
-      <div id="formBox">
-        <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" placeholder="Tu nombre"><div class="msg" id="eNombre"></div></div>
-        <div class="campo"><label for="wsp">WhatsApp</label><input id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 3856123456"><div class="msg" id="eWsp"></div></div>
-        <button class="btn pulso" id="btnConfirmar">Confirmar por WhatsApp</button>
+      <section class="paso" id="p4">
+        <h2>Tus datos</h2>
+        <div class="resumen" id="resumen"></div>
+        <div class="desplegable" id="formBox"><div>
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" placeholder="Tu nombre"><div class="msg" id="eNombre"></div></div>
+          <div class="campo"><label for="wsp">WhatsApp</label><input id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 3856123456"><div class="msg" id="eWsp"></div></div>
+          <button class="btn pulso" id="btnConfirmar">Confirmar por WhatsApp</button>
+        </div></div>
+        <div class="ok" id="okBox" hidden></div>
+      </section>
+    </main>
+
+    <section class="info" aria-label="Información">
+      <div class="bloque">
+        <h3>Horarios de atención</h3>
+        <dl>
+          <dt>Lunes a sábado</dt><dd>09:00 a 21:00 hs</dd>
+          <dt>Domingos</dt><dd>Cerrado</dd>
+          <dt>Duración de cada turno</dt><dd>30 minutos</dd>
+        </dl>
       </div>
-      <div class="ok" id="okBox" hidden></div>
+      <div class="bloque">
+        <h3>Contacto</h3>
+        <p>Escribinos directo por WhatsApp para consultas o cambios de turno.</p>
+        <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
     </section>
-  </main>
+    <p class="pie">ENZO STYLE CUTS</p>
+  </div>
 
   <!-- ===== BARBERÍA ===== -->
   <main id="barberia" hidden>
@@ -186,8 +235,8 @@ input.err{border-color:#e5484d}
 /* ================= Configuración ================= */
 const WSP_NEGOCIO = '5493856115185';
 const SERVICIOS = [
-  { id: 'corte',       nombre: 'Corte',         precio: 15000 },
-  { id: 'corte-barba', nombre: 'Corte + Barba', precio: 17000 }
+  { id: 'corte',       nombre: 'Corte',         precio: 15000, detalle: 'Corte de pelo a tu medida.',          duracion: 30 },
+  { id: 'corte-barba', nombre: 'Corte + Barba', precio: 17000, detalle: 'Corte de pelo y arreglo de barba.',  duracion: 30 }
 ];
 const HORAS = [];
 for (let h = 9; h < 21; h++) for (const m of ['00', '30']) HORAS.push(String(h).padStart(2, '0') + ':' + m);
@@ -276,8 +325,9 @@ function irAPaso(n) {
 function dibujarServicios() {
   const c = $('#servicios'); c.innerHTML = '';
   SERVICIOS.forEach(s => {
-    const b = document.createElement('button'); b.className = 'op';
-    b.innerHTML = '<div><b>' + s.nombre + '</b><small>Turno de 30 min</small></div><div class="precio">' + money(s.precio) + '</div>';
+    const b = document.createElement('button'); b.className = 'card';
+    b.innerHTML = '<div class="r"><h3>' + s.nombre + '</h3><div class="precio">' + money(s.precio) + '</div></div>' +
+      '<p>' + s.detalle + '</p><div class="meta"><span>Duración <b>' + s.duracion + ' min</b></span><span>Elegir</span></div>';
     b.onclick = () => { st.servicio = s; irAPaso(3); };
     c.appendChild(b);
   });
@@ -305,7 +355,9 @@ function dibujarResumen() {
     '<div><span>Día</span><b style="text-transform:capitalize">' + textoDia(st.fecha) + '</b></div>' +
     '<div><span>Horario</span><b>' + st.hora + ' hs</b></div>' +
     '<div class="tot"><span>Precio</span><b>' + money(st.servicio.precio) + '</b></div>';
-  $('#formBox').hidden = false; $('#okBox').hidden = true;
+  $('#okBox').hidden = true;
+  const f = $('#formBox'); f.hidden = false; f.classList.remove('abierto');
+  requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('abierto'))); // despliegue suave
 }
 
 function confirmar() {
@@ -344,11 +396,11 @@ function dibujarBarberia() {
     const f = document.createElement('div');
     f.className = 'fila' + (t ? ' res' : bl ? ' bloq' : '');
     if (t) {
-      f.innerHTML = '<span class="h">' + h + '</span><div class="info"><b>' + esc(t.nombre) + '</b>' + esc(t.servicio) + ' · ' + money(t.precio) +
+      f.innerHTML = '<span class="h">' + h + '</span><div class="inf"><b>' + esc(t.nombre) + '</b>' + esc(t.servicio) + ' · ' + money(t.precio) +
         '<br><a href="https://wa.me/' + esc(t.whatsapp) + '" target="_blank" rel="noopener">' + esc(t.whatsapp) + '</a></div><button class="mini">Cancelar</button>';
       f.querySelector('button').onclick = () => { if (confirm('¿Cancelar el turno de ' + t.nombre + ' a las ' + h + '?')) { cancelarTurno(t.id); dibujarBarberia(); } };
     } else {
-      f.innerHTML = '<span class="h">' + h + '</span><div class="info" style="color:var(--mut)">' + (bl ? 'Bloqueado' : 'Libre') + '</div><button class="mini">' + (bl ? 'Desbloquear' : 'Bloquear') + '</button>';
+      f.innerHTML = '<span class="h">' + h + '</span><div class="inf" style="color:var(--mut)">' + (bl ? 'Bloqueado' : 'Libre') + '</div><button class="mini">' + (bl ? 'Desbloquear' : 'Bloquear') + '</button>';
       f.querySelector('button').onclick = () => { alternarBloqueoHorario(bFecha, h); dibujarBarberia(); };
     }
     c.appendChild(f);
@@ -357,8 +409,7 @@ function dibujarBarberia() {
 
 /* ================= Inicio ================= */
 function init() {
-  const modoBarberia = new URLSearchParams(location.search).get('modo') === 'barberia';
-  if (modoBarberia) {
+  if (new URLSearchParams(location.search).get('modo') === 'barberia') {
     $('#modoInfo').hidden = false;
     $('#volverCliente').href = location.pathname;
     $('#cliente').hidden = true; $('#barberia').hidden = false;
