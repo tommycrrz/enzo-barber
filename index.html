@@ -7,421 +7,918 @@
 <meta name="theme-color" content="#0D0D0F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0D0D0F; --s1:#16161A; --s2:#1F1F24; --line:#2C2C33; --txt:#F4F4F5; --mut:#8E8E98; --y:#FACC15;
-  --ease:cubic-bezier(.2,.8,.2,1);
+  --bg:#09090B;
+  --surface:#121215;
+  --surface-2:#19191E;
+  --surface-3:#222229;
+  --border:#27272F;
+  --border-hi:#3A3A45;
+  --text:#F4F4F5;
+  --muted:#8E8E9A;
+  --yellow:#FACC15;
+  --yellow-soft:rgba(250,204,21,.10);
+  --radius:16px;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
+
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:'Barlow',system-ui,sans-serif;font-weight:400;line-height:1.45;min-height:100vh;
-  background-image:radial-gradient(900px 420px at 50% -120px,rgba(250,204,21,.06),transparent 70%);
-  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px}
-h1,h2,h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.04em}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Barlow',system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  min-height:100vh;
+  background-image:
+    radial-gradient(800px 420px at 50% -140px, rgba(250,204,21,.08), transparent 70%),
+    radial-gradient(600px 300px at 85% 30%, rgba(255,255,255,.02), transparent 70%);
+  padding-bottom:calc(32px + env(safe-area-inset-bottom,0));
+}
 
-/* Encabezado */
-header{text-align:center;padding:26px 0 18px}
-header h1{font-size:clamp(40px,12vw,58px);line-height:1;letter-spacing:.06em}
-header p{font-family:'Bebas Neue';font-size:clamp(24px,7vw,32px);letter-spacing:.08em;margin-top:6px}
-header p span{color:var(--y)}
-.badge{display:inline-block;margin-top:14px;padding:7px 14px;border:1px solid var(--y);border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.08em}
-.vol{display:block;margin-top:10px;color:var(--mut);font-size:14px;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+[hidden]{display:none!important}
 
-/* Progreso */
-.prog{display:flex;gap:6px;margin:6px 0 18px}
-.prog i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
-.prog i::after{content:"";position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.prog i.on::after{transform:scaleX(1)}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:6px}
-.back{color:var(--mut);font-size:14px;font-weight:500;padding:6px 10px 6px 0;transition:color .2s}
-.back:hover{color:var(--txt)}
-.paso-n{color:var(--mut);font-size:13px;font-weight:500}
+.wrap{width:100%;max-width:600px;margin:0 auto;padding-inline:18px}
+.display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
 
-/* Pasos */
+/* ================= NAVBAR SUPERIOR ================= */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:rgba(9,9,11,.82);
+  border-bottom:1px solid rgba(39,39,47,.7);
+  padding-top:env(safe-area-inset-top,0);
+}
+.topbar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:58px;
+}
+.nav-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:.08em;
+}
+.nav-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  padding:8px 14px;border-radius:999px;
+  background:var(--text);color:var(--bg);
+  font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  transition:transform .15s var(--ease),background .2s;
+}
+.nav-cta:active{transform:scale(.95)}
+
+/* ================= BANNER MODO BARBERIA ================= */
+.barber-bar{
+  background:var(--surface-2);
+  border-bottom:1px solid var(--border-hi);
+  padding:10px 0;
+}
+.barber-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.barber-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;
+}
+.barber-pill::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);
+  box-shadow:0 0 10px var(--yellow);
+}
+.barber-bar a{
+  font-size:13px;font-weight:600;color:var(--muted);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.barber-bar a:hover{color:var(--text)}
+
+/* ================= HERO PRINCIPAL ================= */
+.hero{
+  padding:34px 0 24px;
+  text-align:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(50px,14vw,76px);
+  line-height:.94;
+  letter-spacing:.05em;
+}
+.hero .lema{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(30px,8.5vw,44px);
+  letter-spacing:.08em;
+  line-height:1.05;
+  margin-top:6px;
+}
+.hero .lema .y{color:var(--yellow)}
+.hero-sub{
+  max-width:420px;margin:12px auto 0;
+  color:var(--muted);font-size:15px;
+}
+.hero-actions{
+  display:grid;grid-template-columns:1fr;gap:10px;
+  margin-top:22px;
+}
+@media(min-width:440px){
+  .hero-actions{grid-template-columns:1.35fr 1fr}
+}
+
+/* ================= BOTONES ================= */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:54px;padding:0 18px;
+  border-radius:14px;
+  background:var(--text);color:var(--bg);
+  font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.09em;line-height:1;
+  transition:transform .16s var(--ease),background .2s,box-shadow .25s,opacity .2s;
+}
+.btn:hover:not(:disabled){background:#fff}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.sec{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);
+  font-family:'Barlow',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;
+}
+.btn.sec:hover:not(:disabled){background:var(--surface-2);border-color:var(--border-hi)}
+.btn.pulso:not(:disabled){animation:pulso 2.8s ease-in-out infinite}
+@keyframes pulso{
+  0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}
+  50%{box-shadow:0 0 24px 2px rgba(250,204,21,.22)}
+}
+
+/* ================= CONTENEDOR FLUJO DE RESERVA ================= */
+.booking-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:20px 18px 22px;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.prog-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:34px;margin-bottom:8px;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;color:var(--muted);
+  padding:6px 10px 6px 0;border-radius:8px;
+  transition:color .2s,transform .15s;
+}
+.back-btn:hover{color:var(--text)}
+.back-btn:active{transform:translateX(-2px)}
+.step-badge{
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+}
+.prog-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.prog-bars i{
+  height:4px;border-radius:999px;background:var(--surface-3);overflow:hidden;position:relative;
+}
+.prog-bars i::after{
+  content:"";position:absolute;inset:0;background:var(--yellow);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
+}
+.prog-bars i.on::after{transform:scaleX(1)}
+
 .paso{display:none}
-.paso.on{display:block;animation:in .45s var(--ease)}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-h2{font-size:32px;margin-bottom:14px}
-.hint{color:var(--mut);font-size:15px;margin-bottom:16px}
+.paso.on{display:block;animation:fadeSlide .35s var(--ease) both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* Botones */
-.btn{display:block;width:100%;padding:17px 20px;border-radius:14px;background:var(--txt);color:var(--bg);font-weight:600;font-size:17px;text-align:center;text-decoration:none;
-  transition:transform .15s var(--ease),box-shadow .3s,opacity .2s}
-.btn:active{transform:scale(.97)}
-.btn.pulso{animation:pulso 2.6s ease-in-out infinite}
-@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 22px 2px rgba(250,204,21,.28)}}
-.btn.sec{background:var(--s2);color:var(--txt);border:1px solid var(--line)}
+.sec-kicker{
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:4px;
+}
+.paso h2{font-size:34px;line-height:1;margin-bottom:6px}
+.paso-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
 
-/* Inicio */
-.inicio{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin-bottom:16px}
-.inicio ul{list-style:none;margin:0 0 20px}
-.inicio li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.inicio li:last-child{border:0}
-.inicio li span{color:var(--mut)}
-.inicio li b{font-weight:600}
+/* ---------- Tarjetas de Servicios (estilo Luxury) ---------- */
+.serv-list{display:grid;gap:14px}
+.serv-card{
+  display:block;width:100%;text-align:left;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  transition:transform .16s var(--ease),border-color .22s,background .22s;
+}
+.serv-card:hover{border-color:var(--border-hi);background:var(--surface-3)}
+.serv-card:active{transform:scale(.98)}
+.serv-card.sel{border-color:var(--yellow);background:linear-gradient(180deg,rgba(250,204,21,.07),var(--surface-2))}
+.serv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.dur-pill{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+.serv-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.05em;line-height:1.05}
+.serv-desc{font-size:14px;color:var(--muted);margin-top:4px}
+.serv-bullets{list-style:none;margin-top:12px;display:grid;gap:5px;font-size:13px;color:#C8C8D0}
+.serv-bullets li::before{content:"• ";color:var(--yellow);font-weight:700}
+.serv-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+}
+.serv-price small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.serv-price b{font-family:'Bebas Neue',sans-serif;font-size:32px;font-weight:400;letter-spacing:.04em;line-height:1}
+.serv-go{
+  padding:10px 16px;border-radius:12px;
+  background:var(--text);color:var(--bg);
+  font-weight:700;font-size:13px;letter-spacing:.03em;
+}
 
-/* Tarjetas de servicio */
-.card{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:12px;
-  transition:transform .15s var(--ease),border-color .25s,background .25s}
-.card:hover{border-color:#44444d;background:var(--s2)}
-.card:active{transform:scale(.975);border-color:var(--y)}
-.card .r{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.card h3{font-size:30px;line-height:1.05}
-.card .precio{font-family:'Bebas Neue';font-size:38px;letter-spacing:.04em;line-height:1}
-.card p{color:var(--mut);font-size:14px;margin-top:6px}
-.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--mut)}
-.card .meta b{color:var(--txt);font-weight:600}
+/* ---------- Paso 3: Días y Horarios en lista vertical ---------- */
+.chip-resumen{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 14px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:13px;font-weight:600;margin-bottom:16px;
+}
+.chip-resumen b{font-family:'Bebas Neue',sans-serif;font-size:20px;font-weight:400;letter-spacing:.06em}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 10px}
 
-/* Días */
-.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 12px;margin:0 -18px 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.dias{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:2px 18px 10px;margin-inline:-18px;
+  scrollbar-width:none;scroll-snap-type:x proximity;
+}
 .dias::-webkit-scrollbar{display:none}
-.dia{flex:0 0 64px;scroll-snap-align:start;text-align:center;padding:10px 0;border-radius:14px;background:var(--s1);border:1px solid var(--line);transition:transform .15s,border-color .25s,background .25s}
-.dia small{display:block;color:var(--mut);font-size:12px;font-weight:500;text-transform:capitalize}
-.dia span{font-family:'Bebas Neue';font-size:28px;line-height:1.1}
-.dia:active:not(:disabled){transform:scale(.94)}
-.dia.sel{background:var(--txt);color:var(--bg);border-color:var(--txt)}
-.dia.sel small{color:#555}
-.dia:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.dia{
+  flex:0 0 66px;min-height:74px;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-radius:14px;background:var(--surface-2);border:1px solid var(--border);
+  transition:transform .15s,background .2s,border-color .2s,color .2s;
+}
+.dia small{font-size:11px;font-weight:600;color:var(--muted);text-transform:capitalize}
+.dia b{font-family:'Bebas Neue',sans-serif;font-size:29px;font-weight:400;line-height:1}
+.dia em{font-style:normal;font-size:11px;color:var(--muted)}
+.dia:hover:not(:disabled){border-color:var(--border-hi)}
+.dia:active:not(:disabled){transform:scale(.95)}
+.dia.sel{background:var(--text);color:var(--bg);border-color:var(--text)}
+.dia.sel small,.dia.sel em{color:#4B4B55}
+.dia:disabled{opacity:.32;cursor:not-allowed;background:transparent;border-style:dashed}
 
-/* Horarios: lista vertical */
-.horas{display:flex;flex-direction:column;gap:7px}
-.hora{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 16px;border-radius:12px;background:var(--s1);border:1px solid var(--line);text-align:left;
-  transition:transform .12s var(--ease),border-color .25s,background .25s}
-.hora .h{font-family:'Bebas Neue';font-size:26px;letter-spacing:.06em;line-height:1}
-.hora .e{font-size:13px;font-weight:500;color:var(--mut)}
-.hora.libre:hover{border-color:#55555e}
-.hora.libre:active{transform:scale(.97)}
-.hora .e::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--txt);opacity:.6}
-.hora.ocu{opacity:.4;cursor:not-allowed;background:transparent;border-style:dashed}
-.hora.ocu .e::before{display:none}
+/* Horarios uno arriba del otro */
+.horas{display:flex;flex-direction:column;gap:8px}
+.hora{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  min-height:52px;padding:0 16px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--border);text-align:left;
+  transition:transform .14s var(--ease),background .2s,border-color .2s,color .2s;
+}
+.hora .h{font-family:'Bebas Neue',sans-serif;font-size:27px;letter-spacing:.07em;line-height:1}
+.hora .e{font-size:13px;font-weight:600;color:var(--muted)}
+.hora.libre:hover{border-color:var(--border-hi)}
+.hora.libre:active{transform:scale(.98)}
+.hora.ocu{opacity:.42;cursor:not-allowed;background:transparent;border-style:dashed}
 .hora.ocu .h{text-decoration:line-through}
-.hora.sel{background:var(--txt);color:var(--bg);border-color:var(--y);box-shadow:inset 4px 0 0 var(--y)}
-.hora.sel .e{color:#333}.hora.sel .e::before{background:var(--y);opacity:1}
+.hora.sel{
+  background:var(--text);color:var(--bg);border-color:var(--yellow);
+  box-shadow:inset 4px 0 0 var(--yellow);
+}
+.hora.sel .e{color:#27272A}
 
-/* Formulario */
-.resumen{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:18px}
-.resumen div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.resumen div:last-child{border:0}
-.resumen span{color:var(--mut)}.resumen b{font-weight:600;text-align:right}
-.resumen .tot b{font-family:'Bebas Neue';font-size:30px;letter-spacing:.04em;font-weight:400}
-label{display:block;font-size:14px;font-weight:500;margin:0 0 6px;color:var(--mut)}
-input{width:100%;padding:15px 14px;border-radius:12px;background:var(--s1);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s}
-input:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.14)}
-input.err{border-color:#e5484d}
+.sticky-cta{
+  position:sticky;bottom:10px;z-index:10;margin-top:14px;
+  padding-top:10px;
+}
+
+/* ---------- Paso 4: Resumen + Datos ---------- */
+.ticket{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;margin-bottom:18px;
+}
+.ticket div{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;
+}
+.ticket div:last-child{border-bottom:0}
+.ticket span{color:var(--muted)}
+.ticket b{font-weight:600;text-align:right}
+.ticket .big{font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;letter-spacing:.05em}
+
 .campo{margin-bottom:14px}
-.msg{color:#ff8a8f;font-size:13px;min-height:18px;margin-top:5px}
-.desplegable{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .5s}
-.desplegable.abierto{grid-template-rows:1fr;opacity:1}
-.desplegable>div{overflow:hidden}
-.ok{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;margin-top:6px}
-.ok h2{margin-bottom:8px}
-.ok a{color:var(--y)}
+.campo label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.campo input{
+  width:100%;min-height:52px;padding:12px 14px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:16px;transition:border-color .2s,box-shadow .2s;
+}
+.campo input:focus{outline:0;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(250,204,21,.14)}
+.campo input.err{border-color:#EF4444}
+.err-txt{color:#F87171;font-size:12px;min-height:16px;margin-top:4px}
 
-/* Bloques informativos */
-.info{margin-top:34px;display:grid;gap:12px}
-.bloque{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px 18px}
-.bloque h3{font-size:26px;margin-bottom:10px}
-.bloque dl{display:grid;grid-template-columns:1fr auto;gap:0}
-.bloque dt,.bloque dd{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.bloque dt{color:var(--mut)}.bloque dd{font-weight:600;text-align:right}
-.bloque dt:nth-last-of-type(1),.bloque dd:last-of-type{border:0}
-.bloque p{color:var(--mut);font-size:15px;margin-bottom:14px}
-.pie{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}
+.ok-card{
+  text-align:center;padding:8px 0 4px;
+}
+.ok-badge{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 12px;
+  background:var(--text);color:var(--bg);
+  display:grid;place-items:center;font-size:28px;font-weight:700;
+}
 
-/* Modo barbería */
-.fila{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.fila .h{font-family:'Bebas Neue';font-size:28px;letter-spacing:.06em;min-width:64px}
-.fila .inf{flex:1;min-width:0;font-size:14px}
-.fila .inf b{display:block;font-weight:600;font-size:15px}
-.fila .inf a{color:var(--mut)}
-.fila.bloq{border-style:dashed;opacity:.7}
-.fila.res{border-color:#44444d}
-.mini{padding:9px 12px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap;transition:transform .12s,border-color .2s}
-.mini:active{transform:scale(.94)}.mini:hover{border-color:var(--y)}
-.stats{display:flex;gap:10px;margin:4px 0 14px}
-.stats div{flex:1;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stats b{display:block;font-family:'Bebas Neue';font-size:28px;font-weight:400;letter-spacing:.04em;line-height:1.1}
-.stats small{color:var(--mut);font-size:12px}
+/* ================= BLOQUES INFORMATIVOS (ESTILO LUXURY) ================= */
+.info-section{margin-top:26px;display:grid;gap:16px}
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:20px 18px;
+}
+.info-card h3{font-size:28px;line-height:1.05;margin-bottom:8px}
+.info-card p{font-size:14px;color:var(--muted)}
+.hours-grid{margin-top:14px;display:grid;gap:8px}
+.hour-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);
+  font-size:14px;
+}
+.hour-row span{color:var(--muted)}
+.hour-row b{font-weight:600}
+.contact-actions{margin-top:14px;display:grid;gap:10px}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ================= MODO BARBERÍA ================= */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}
+.stat{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;
+}
+.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:30px;font-weight:400;line-height:1}
+.stat small{font-size:12px;color:var(--muted)}
+.agenda{display:grid;gap:8px}
+.fila{
+  display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
+  padding:10px 14px;min-height:62px;
+}
+.fila .h{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.06em;line-height:1}
+.fila .info{min-width:0;font-size:14px}
+.fila .info b{display:block;font-weight:600;overflow-wrap:anywhere}
+.fila .info span{display:block;font-size:13px;color:var(--muted)}
+.fila .info a{color:var(--muted);text-decoration:underline}
+.fila.res{border-color:var(--border-hi)}
+.fila.bloq{background:transparent;border-style:dashed;opacity:.75}
+.mini{
+  min-height:42px;padding:0 13px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:13px;font-weight:600;white-space:nowrap;
+  transition:background .15s,color .15s,transform .12s;
+}
+.mini:hover{background:var(--text);color:var(--bg)}
+.mini:active{transform:scale(.95)}
+
+footer{
+  margin-top:32px;padding-top:18px;border-top:1px solid var(--border);
+  text-align:center;font-size:13px;color:var(--muted);
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>ENZO STYLE CUTS</h1>
-    <p><span>RESERVA</span> tu turno</p>
-    <div id="modoInfo" hidden>
-      <div class="badge">MODO BARBERÍA · ENZO STYLE CUTS</div>
-      <a class="vol" id="volverCliente" href="#">Volver a la vista de cliente</a>
+
+<!-- BARRA SUPERIOR -->
+<nav class="topbar">
+  <div class="wrap topbar-in">
+    <a href="#inicio" class="nav-brand">ENZO STYLE CUTS</a>
+    <div class="nav-links" data-solo="cliente">
+      <a href="#servicios-sec">Servicios</a>
+      <a href="#horarios-sec">Horarios</a>
+      <a href="#reserva-box" class="nav-cta">Reservar</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <!-- ===== CLIENTE ===== -->
-  <div id="cliente">
-    <main>
-      <div class="top"><button class="back" id="btnAtras" hidden>← Volver</button><span class="paso-n" id="pasoN"></span></div>
-      <div class="prog" id="prog"><i></i><i></i><i></i><i></i></div>
+<!-- INDICADOR MODO BARBERÍA -->
+<div class="barber-bar" data-solo="barberia">
+  <div class="wrap">
+    <span class="barber-pill">MODO BARBERÍA · ENZO STYLE CUTS</span>
+    <a id="volverCliente" href="./">Vista cliente</a>
+  </div>
+</div>
 
-      <section class="paso" id="p1">
-        <div class="inicio">
-          <ul>
-            <li><span>Corte</span><b>$15.000</b></li>
-            <li><span>Corte + Barba</span><b>$17.000</b></li>
-            <li><span>Atención</span><b>Lun a Sáb · 09 a 21 hs</b></li>
-          </ul>
-          <button class="btn pulso" id="btnEmpezar">Reservar turno</button>
-        </div>
-      </section>
+<main class="wrap" id="inicio">
 
-      <section class="paso" id="p2">
-        <h2>¿Qué querés reservar?</h2>
-        <div id="servicios"></div>
-      </section>
-
-      <section class="paso" id="p3">
-        <h2>Elegí día y horario</h2>
-        <p class="hint">Lunes a sábado, turnos de 30 minutos.</p>
-        <div class="dias" id="dias"></div>
-        <div class="horas" id="horas"></div>
-      </section>
-
-      <section class="paso" id="p4">
-        <h2>Tus datos</h2>
-        <div class="resumen" id="resumen"></div>
-        <div class="desplegable" id="formBox"><div>
-          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" placeholder="Tu nombre"><div class="msg" id="eNombre"></div></div>
-          <div class="campo"><label for="wsp">WhatsApp</label><input id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 3856123456"><div class="msg" id="eWsp"></div></div>
-          <button class="btn pulso" id="btnConfirmar">Confirmar por WhatsApp</button>
-        </div></div>
-        <div class="ok" id="okBox" hidden></div>
-      </section>
-    </main>
-
-    <section class="info" aria-label="Información">
-      <div class="bloque">
-        <h3>Horarios de atención</h3>
-        <dl>
-          <dt>Lunes a sábado</dt><dd>09:00 a 21:00 hs</dd>
-          <dt>Domingos</dt><dd>Cerrado</dd>
-          <dt>Duración de cada turno</dt><dd>30 minutos</dd>
-        </dl>
-      </div>
-      <div class="bloque">
-        <h3>Contacto</h3>
-        <p>Escribinos directo por WhatsApp para consultas o cambios de turno.</p>
-        <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+  <!-- ================= VISTA CLIENTE ================= -->
+  <div data-solo="cliente">
+    <section class="hero">
+      <span class="hero-tag">Turnos online · 30 min</span>
+      <h1 class="display">ENZO STYLE CUTS</h1>
+      <p class="lema"><span class="y">RESERVA</span> tu turno</p>
+      <p class="hero-sub">Elegí tu servicio, día y horario sin esperas. Atención de lunes a sábado de 09:00 a 21:00 hs.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn pulso" id="heroReservar">Reservar turno</button>
+        <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">WhatsApp directo</a>
       </div>
     </section>
-    <p class="pie">ENZO STYLE CUTS</p>
+
+    <!-- FLUJO DE 4 PASOS -->
+    <section class="booking-card" id="reserva-box">
+      <div class="prog-head">
+        <button type="button" class="back-btn" id="btnAtras" hidden>← Volver</button>
+        <span class="step-badge" id="pasoTxt">Paso 1 de 4</span>
+      </div>
+      <div class="prog-bars" id="progBars"><i></i><i></i><i></i><i></i></div>
+
+      <!-- PASO 1 -->
+      <div class="paso on" id="p1">
+        <p class="sec-kicker">Reserva rápida</p>
+        <h2 class="display">Tu turno en 4 pasos</h2>
+        <p class="paso-sub">Sin registros ni vueltas. Seleccioná tu servicio y confirmá por WhatsApp.</p>
+        <button type="button" class="btn pulso" id="btnEmpezar">Comenzar reserva</button>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="paso" id="p2">
+        <p class="sec-kicker">Nuestros servicios</p>
+        <h2 class="display">¿Qué querés reservar?</h2>
+        <p class="paso-sub">Elegí una opción para ver los horarios disponibles.</p>
+        <div class="serv-list" id="listaServicios"></div>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="paso" id="p3">
+        <p class="sec-kicker">Disponibilidad</p>
+        <h2 class="display">Elegí día y horario</h2>
+        <div class="chip-resumen" id="chipServicio"></div>
+        <p class="lbl" style="margin-top:0">Día · Domingos cerrado</p>
+        <div class="dias" id="diasCliente"></div>
+        <p class="lbl">Horario · Módulos de 30 min</p>
+        <div class="horas" id="horasCliente"></div>
+        <div class="sticky-cta">
+          <button type="button" class="btn pulso" id="btnContinuar" disabled>Elegí un horario</button>
+        </div>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="paso" id="p4">
+        <p class="sec-kicker">Confirmación</p>
+        <h2 class="display">Tus datos</h2>
+        <p class="paso-sub">Revisá el detalle de tu turno y completá tus datos.</p>
+        <div class="ticket" id="resumenTicket"></div>
+        <div id="formDatos">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellido">
+            <div class="err-txt" id="errNombre"></div>
+          </div>
+          <div class="campo">
+            <label for="wsp">WhatsApp</label>
+            <input id="wsp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 385 612 3456">
+            <div class="err-txt" id="errWsp"></div>
+          </div>
+          <button type="button" class="btn pulso" id="btnConfirmar">Confirmar turno</button>
+        </div>
+        <div class="ok-card" id="okCard" hidden></div>
+      </div>
+    </section>
+
+    <!-- BLOQUES INFORMATIVOS (ESTILO LUXURY) -->
+    <div class="info-section" id="servicios-sec">
+      <article class="info-card">
+        <p class="sec-kicker">Tarifas claras</p>
+        <h3 class="display">Servicios</h3>
+        <p>Turnos individuales de 30 minutos con atención personalizada.</p>
+        <div class="hours-grid">
+          <div class="hour-row"><span>Corte</span><b>$15.000</b></div>
+          <div class="hour-row"><span>Corte + Barba</span><b>$17.000</b></div>
+        </div>
+      </article>
+
+      <article class="info-card" id="horarios-sec">
+        <p class="sec-kicker">Atención y contacto</p>
+        <h3 class="display">Horarios y WhatsApp</h3>
+        <p>Reservá online las 24 hs o escribinos directo por consultas.</p>
+        <div class="hours-grid">
+          <div class="hour-row"><span>Lunes a Sábado</span><b>09:00 – 21:00 hs</b></div>
+          <div class="hour-row"><span>Domingos</span><b>Cerrado</b></div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">Escribir por WhatsApp · +54 9 3856 11-5185</a>
+        </div>
+      </article>
+    </div>
   </div>
 
-  <!-- ===== BARBERÍA ===== -->
-  <main id="barberia" hidden>
-    <h2>Turnos del día</h2>
-    <div class="dias" id="bDias"></div>
-    <div class="stats" id="bStats"></div>
-    <div id="bLista"></div>
-  </main>
-</div>
+  <!-- ================= VISTA BARBERÍA ================= -->
+  <section data-solo="barberia" style="padding-top:22px">
+    <p class="sec-kicker">Panel interno</p>
+    <h1 class="display" style="font-size:42px;line-height:1">Agenda del día</h1>
+    <p class="paso-sub">Cancelá reservas o bloqueá y desbloqueá horarios.</p>
+    <div class="dias" id="diasAdmin"></div>
+    <div class="stats" id="statsAdmin"></div>
+    <div class="agenda" id="listaAgenda"></div>
+  </section>
+
+  <footer>ENZO STYLE CUTS · Lun a Sáb 09:00 a 21:00 hs</footer>
+</main>
 
 <script>
 'use strict';
-/* ================= Configuración ================= */
-const WSP_NEGOCIO = '5493856115185';
+const CONFIG = {
+  nombre: 'ENZO STYLE CUTS',
+  whatsapp: '5493856115185',
+  apertura: 9,
+  cierre: 21,
+  intervalo: 30,
+  dias: 14,
+  dbKey: 'enzo_style_cuts_luxury_v1'
+};
+
 const SERVICIOS = [
-  { id: 'corte',       nombre: 'Corte',         precio: 15000, detalle: 'Corte de pelo a tu medida.',          duracion: 30 },
-  { id: 'corte-barba', nombre: 'Corte + Barba', precio: 17000, detalle: 'Corte de pelo y arreglo de barba.',  duracion: 30 }
+  {
+    id: 'corte',
+    nombre: 'Corte',
+    duracion: '30 min',
+    precio: 15000,
+    descripcion: 'Corte personalizado adaptado a tu estilo y facciones.',
+    incluye: ['Asesoramiento de estilo', 'Terminaciones prolijas', 'Productos de primera calidad']
+  },
+  {
+    id: 'corte-barba',
+    nombre: 'Corte + Barba',
+    duracion: '30 min',
+    precio: 17000,
+    descripcion: 'Servicio completo de corte y perfilado de barba.',
+    incluye: ['Corte a elección', 'Perfilado y rebaje de barba', 'Terminación con productos premium']
+  }
 ];
-const HORAS = [];
-for (let h = 9; h < 21; h++) for (const m of ['00', '30']) HORAS.push(String(h).padStart(2, '0') + ':' + m);
-const KEY = 'enzo_style_cuts_v1';
 
-/* ================= Capa de datos (reemplazable por DB) ================= */
-function leerDB() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { turnos: [], bloqueos: {} }; }
-  catch (e) { return { turnos: [], bloqueos: {} }; }
-}
-function guardarDB(db) { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+const MODO_BARBERIA = new URLSearchParams(location.search).get('modo') === 'barberia';
+document.querySelectorAll('[data-solo]').forEach(el => {
+  if (el.dataset.solo !== (MODO_BARBERIA ? 'barberia' : 'cliente')) el.remove();
+});
 
-function obtenerTurnosDelDia(fecha) {
-  return leerDB().turnos.filter(t => t.fecha === fecha).sort((a, b) => a.hora.localeCompare(b.hora));
-}
-function obtenerBloqueosDelDia(fecha) { return leerDB().bloqueos[fecha] || []; }
-
-function crearReserva(datos) { // {fecha,hora,servicioId,nombre,whatsapp} -> turno | null si ya está tomado
-  const db = leerDB();
-  const bloq = db.bloqueos[datos.fecha] || [];
-  if (db.turnos.some(t => t.fecha === datos.fecha && t.hora === datos.hora) || bloq.includes(datos.hora)) return null;
-  const s = SERVICIOS.find(x => x.id === datos.servicioId);
-  const turno = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    fecha: datos.fecha, hora: datos.hora, servicio: s.nombre, precio: s.precio, nombre: datos.nombre, whatsapp: datos.whatsapp };
-  db.turnos.push(turno); guardarDB(db);
-  return turno;
-}
-function cancelarTurno(id) {
-  const db = leerDB(); db.turnos = db.turnos.filter(t => t.id !== id); guardarDB(db);
-}
-function alternarBloqueoHorario(fecha, hora) {
-  const db = leerDB(); const l = db.bloqueos[fecha] || [];
-  db.bloqueos[fecha] = l.includes(hora) ? l.filter(h => h !== hora) : [...l, hora];
-  guardarDB(db);
-  return db.bloqueos[fecha].includes(hora);
-}
-
-/* ================= Utilidades ================= */
 const $ = s => document.querySelector(s);
-const money = n => '$' + n.toLocaleString('es-AR');
-const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-function proximosDias(n = 14) {
-  const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
-  for (let i = 0; i < n; i++) { const x = new Date(d); x.setDate(d.getDate() + i); out.push(x); }
-  return out;
+const pad = n => String(n).padStart(2, '0');
+const pesos = n => '$' + Number(n).toLocaleString('es-AR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isoFecha = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseISO = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const textoDia = s => parseISO(s).toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' });
+
+const HORAS = [];
+for (let h = CONFIG.apertura; h < CONFIG.cierre; h++) {
+  for (let m = 0; m < 60; m += CONFIG.intervalo) HORAS.push(`${pad(h)}:${pad(m)}`);
 }
-function textoDia(fecha) {
-  return parseISO(fecha).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+/* ==========================================================
+   CAPA DE DATOS (lista para reemplazar por Supabase)
+   ========================================================== */
+function _leer() {
+  try { return JSON.parse(localStorage.getItem(CONFIG.dbKey)) || []; } catch { return []; }
 }
-function yaPaso(fecha, hora) {
-  const [h, m] = hora.split(':').map(Number), d = parseISO(fecha); d.setHours(h, m, 0, 0);
-  return d < new Date();
+function _guardar(lista) {
+  try { localStorage.setItem(CONFIG.dbKey, JSON.stringify(lista)); } catch {}
 }
-function dibujarDias(cont, sel, onSel, permitirDomingo) {
+
+async function obtenerTurnosDelDia(fecha) {
+  return _leer().filter(t => t.fecha === fecha).sort((a, b) => a.hora.localeCompare(b.hora));
+}
+
+async function crearReserva(datos) {
+  const lista = _leer();
+  if (lista.some(t => t.fecha === datos.fecha && t.hora === datos.hora)) {
+    throw new Error('OCUPADO');
+  }
+  const nuevo = {
+    id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    tipo: 'reserva',
+    ...datos
+  };
+  lista.push(nuevo);
+  _guardar(lista);
+  return nuevo;
+}
+
+async function cancelarTurno(id) {
+  _guardar(_leer().filter(t => t.id !== id));
+}
+
+async function alternarBloqueoHorario(fecha, hora) {
+  const lista = _leer();
+  const idx = lista.findIndex(t => t.fecha === fecha && t.hora === hora);
+  if (idx >= 0) {
+    if (lista[idx].tipo === 'reserva') throw new Error('RESERVADO');
+    lista.splice(idx, 1);
+    _guardar(lista);
+    return { bloqueado: false };
+  }
+  lista.push({
+    id: 'b_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    fecha,
+    hora,
+    tipo: 'bloqueo'
+  });
+  _guardar(lista);
+  return { bloqueado: true };
+}
+
+/* ==========================================================
+   SELECTOR DE DÍAS
+   ========================================================== */
+function proximosDias() {
+  const arr = [], hoy = new Date();
+  hoy.setHours(0,0,0,0);
+  for (let i = 0; i < CONFIG.dias; i++) {
+    const d = new Date(hoy);
+    d.setDate(hoy.getDate() + i);
+    arr.push({
+      fecha: isoFecha(d),
+      domingo: d.getDay() === 0,
+      corto: i === 0 ? 'hoy' : d.toLocaleDateString('es-AR', { weekday:'short' }).replace('.', ''),
+      num: d.getDate(),
+      mes: d.getDay() === 0 ? 'cerrado' : d.toLocaleDateString('es-AR', { month:'short' }).replace('.', '')
+    });
+  }
+  return arr;
+}
+
+function renderDias(cont, fechaSel, alElegir, permitirDomingo = false) {
   cont.innerHTML = '';
   proximosDias().forEach(d => {
-    const f = iso(d), dom = d.getDay() === 0;
     const b = document.createElement('button');
-    b.className = 'dia' + (f === sel ? ' sel' : '');
-    b.disabled = dom && !permitirDomingo;
-    b.title = b.disabled ? 'Cerrado los domingos' : '';
-    b.innerHTML = '<small>' + d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', '') + '</small><span>' + d.getDate() + '</span>';
-    b.onclick = () => onSel(f);
+    b.type = 'button';
+    b.className = 'dia' + (d.fecha === fechaSel ? ' sel' : '');
+    b.disabled = d.domingo && !permitirDomingo;
+    b.innerHTML = `<small>${d.corto}</small><b>${d.num}</b><em>${d.mes}</em>`;
+    b.onclick = () => alElegir(d.fecha);
     cont.appendChild(b);
   });
 }
 
-/* ================= Estado cliente ================= */
-const st = { paso: 1, servicio: null, fecha: null, hora: null };
-
-function irAPaso(n) {
-  st.paso = n;
-  document.querySelectorAll('.paso').forEach(p => p.classList.remove('on'));
-  $('#p' + n).classList.add('on');
-  document.querySelectorAll('#prog i').forEach((i, k) => i.classList.toggle('on', k < n));
-  $('#btnAtras').hidden = n === 1;
-  $('#pasoN').textContent = n === 1 ? '' : 'Paso ' + n + ' de 4';
-  if (n === 2) dibujarServicios();
-  if (n === 3) dibujarCalendario();
-  if (n === 4) dibujarResumen();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function yaPaso(fecha, hora) {
+  const [h, m] = hora.split(':').map(Number);
+  const d = parseISO(fecha);
+  d.setHours(h, m, 0, 0);
+  return d <= new Date();
 }
 
-function dibujarServicios() {
-  const c = $('#servicios'); c.innerHTML = '';
-  SERVICIOS.forEach(s => {
-    const b = document.createElement('button'); b.className = 'card';
-    b.innerHTML = '<div class="r"><h3>' + s.nombre + '</h3><div class="precio">' + money(s.precio) + '</div></div>' +
-      '<p>' + s.detalle + '</p><div class="meta"><span>Duración <b>' + s.duracion + ' min</b></span><span>Elegir</span></div>';
-    b.onclick = () => { st.servicio = s; irAPaso(3); };
-    c.appendChild(b);
-  });
-}
+/* ==========================================================
+   MODO CLIENTE
+   ========================================================== */
+function iniciarCliente() {
+  const st = { paso: 1, servicio: null, fecha: null, hora: null };
 
-function dibujarCalendario() {
-  if (!st.fecha) { const p = proximosDias().find(d => d.getDay() !== 0); st.fecha = iso(p); }
-  dibujarDias($('#dias'), st.fecha, f => { st.fecha = f; st.hora = null; dibujarCalendario(); }, false);
-  const ocupados = obtenerTurnosDelDia(st.fecha).map(t => t.hora), bloq = obtenerBloqueosDelDia(st.fecha);
-  const c = $('#horas'); c.innerHTML = '';
-  HORAS.forEach(h => {
-    const ocu = ocupados.includes(h) || bloq.includes(h) || yaPaso(st.fecha, h);
-    const b = document.createElement('button');
-    b.className = 'hora ' + (ocu ? 'ocu' : 'libre') + (st.hora === h ? ' sel' : '');
-    b.disabled = ocu;
-    b.innerHTML = '<span class="h">' + h + '</span><span class="e">' + (ocu ? 'No disponible' : st.hora === h ? 'Seleccionado' : 'Disponible') + '</span>';
-    b.onclick = () => { st.hora = h; dibujarCalendario(); setTimeout(() => irAPaso(4), 220); };
-    c.appendChild(b);
-  });
-}
-
-function dibujarResumen() {
-  $('#resumen').innerHTML =
-    '<div><span>Servicio</span><b>' + st.servicio.nombre + '</b></div>' +
-    '<div><span>Día</span><b style="text-transform:capitalize">' + textoDia(st.fecha) + '</b></div>' +
-    '<div><span>Horario</span><b>' + st.hora + ' hs</b></div>' +
-    '<div class="tot"><span>Precio</span><b>' + money(st.servicio.precio) + '</b></div>';
-  $('#okBox').hidden = true;
-  const f = $('#formBox'); f.hidden = false; f.classList.remove('abierto');
-  requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('abierto'))); // despliegue suave
-}
-
-function confirmar() {
-  const nombre = $('#nombre').value.trim(), wsp = $('#wsp').value.replace(/[\s\-()+]/g, '');
-  let ok = true;
-  $('#eNombre').textContent = ''; $('#eWsp').textContent = '';
-  $('#nombre').classList.remove('err'); $('#wsp').classList.remove('err');
-  if (nombre.length < 2) { $('#eNombre').textContent = 'Ingresá tu nombre.'; $('#nombre').classList.add('err'); ok = false; }
-  if (!/^\d{8,15}$/.test(wsp)) { $('#eWsp').textContent = 'Ingresá un WhatsApp válido, solo números.'; $('#wsp').classList.add('err'); ok = false; }
-  if (!ok) return;
-  const t = crearReserva({ fecha: st.fecha, hora: st.hora, servicioId: st.servicio.id, nombre, whatsapp: wsp });
-  if (!t) { alert('Ese horario se acaba de ocupar. Elegí otro.'); st.hora = null; irAPaso(3); return; }
-  const msg = 'Hola! Quiero confirmar mi turno en ENZO STYLE CUTS:\n' +
-    '• Servicio: ' + t.servicio + ' (' + money(t.precio) + ')\n' +
-    '• Día: ' + textoDia(t.fecha) + '\n• Horario: ' + t.hora + ' hs\n' +
-    '• Nombre: ' + t.nombre + '\n• WhatsApp: ' + t.whatsapp;
-  const url = 'https://wa.me/' + WSP_NEGOCIO + '?text=' + encodeURIComponent(msg);
-  $('#formBox').hidden = true;
-  const box = $('#okBox'); box.hidden = false;
-  box.innerHTML = '<h2>Turno reservado</h2><p>' + esc(t.nombre) + ', te esperamos el ' + esc(textoDia(t.fecha)) + ' a las ' + t.hora +
-    ' hs.</p><p style="margin-top:10px;color:var(--mut);font-size:14px">Si WhatsApp no se abrió, <a href="' + url + '" target="_blank" rel="noopener">tocá acá para enviar la confirmación</a>.</p>';
-  window.open(url, '_blank', 'noopener');
-  st.servicio = null; st.hora = null;
-}
-
-/* ================= Modo barbería ================= */
-let bFecha = iso(new Date());
-function dibujarBarberia() {
-  dibujarDias($('#bDias'), bFecha, f => { bFecha = f; dibujarBarberia(); }, true);
-  const turnos = obtenerTurnosDelDia(bFecha), bloq = obtenerBloqueosDelDia(bFecha);
-  const total = turnos.reduce((a, t) => a + t.precio, 0);
-  $('#bStats').innerHTML = '<div><b>' + turnos.length + '</b><small>Turnos</small></div><div><b>' + money(total) + '</b><small>Estimado del día</small></div><div><b>' + bloq.length + '</b><small>Bloqueados</small></div>';
-  const c = $('#bLista'); c.innerHTML = '';
-  HORAS.forEach(h => {
-    const t = turnos.find(x => x.hora === h), bl = bloq.includes(h);
-    const f = document.createElement('div');
-    f.className = 'fila' + (t ? ' res' : bl ? ' bloq' : '');
-    if (t) {
-      f.innerHTML = '<span class="h">' + h + '</span><div class="inf"><b>' + esc(t.nombre) + '</b>' + esc(t.servicio) + ' · ' + money(t.precio) +
-        '<br><a href="https://wa.me/' + esc(t.whatsapp) + '" target="_blank" rel="noopener">' + esc(t.whatsapp) + '</a></div><button class="mini">Cancelar</button>';
-      f.querySelector('button').onclick = () => { if (confirm('¿Cancelar el turno de ' + t.nombre + ' a las ' + h + '?')) { cancelarTurno(t.id); dibujarBarberia(); } };
-    } else {
-      f.innerHTML = '<span class="h">' + h + '</span><div class="inf" style="color:var(--mut)">' + (bl ? 'Bloqueado' : 'Libre') + '</div><button class="mini">' + (bl ? 'Desbloquear' : 'Bloquear') + '</button>';
-      f.querySelector('button').onclick = () => { alternarBloqueoHorario(bFecha, h); dibujarBarberia(); };
-    }
-    c.appendChild(f);
-  });
-}
-
-/* ================= Inicio ================= */
-function init() {
-  if (new URLSearchParams(location.search).get('modo') === 'barberia') {
-    $('#modoInfo').hidden = false;
-    $('#volverCliente').href = location.pathname;
-    $('#cliente').hidden = true; $('#barberia').hidden = false;
-    dibujarBarberia();
-    return;
+  function irAPaso(n) {
+    st.paso = n;
+    document.querySelectorAll('.paso').forEach(p => p.classList.remove('on'));
+    $('#p' + n).classList.add('on');
+    document.querySelectorAll('#progBars i').forEach((bar, idx) => bar.classList.toggle('on', idx < n));
+    $('#btnAtras').hidden = n === 1;
+    $('#pasoTxt').textContent = `Paso ${n} de 4`;
+    if (n === 2) renderServicios();
+    if (n === 3) renderCalendario();
+    if (n === 4) renderResumen();
   }
+
+  function renderServicios() {
+    const box = $('#listaServicios');
+    box.innerHTML = '';
+    SERVICIOS.forEach(s => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'serv-card' + (st.servicio?.id === s.id ? ' sel' : '');
+      card.innerHTML = `
+        <div class="serv-top">
+          <span class="dur-pill">${s.duracion}</span>
+        </div>
+        <div class="serv-title">${esc(s.nombre)}</div>
+        <p class="serv-desc">${esc(s.descripcion)}</p>
+        <ul class="serv-bullets">${s.incluye.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+        <div class="serv-foot">
+          <div class="serv-price">
+            <small>Valor del servicio</small>
+            <b>${pesos(s.precio)}</b>
+          </div>
+          <span class="serv-go">Elegir servicio →</span>
+        </div>
+      `;
+      card.onclick = () => {
+        st.servicio = s;
+        irAPaso(3);
+      };
+      box.appendChild(card);
+    });
+  }
+
+  async function renderCalendario() {
+    if (!st.fecha) {
+      const habil = proximosDias().find(d => !d.domingo);
+      st.fecha = habil.fecha;
+    }
+    $('#chipServicio').innerHTML = `${esc(st.servicio.nombre)} <b>${pesos(st.servicio.precio)}</b>`;
+    renderDias($('#diasCliente'), st.fecha, f => {
+      st.fecha = f;
+      st.hora = null;
+      renderCalendario();
+    }, false);
+
+    const turnos = await obtenerTurnosDelDia(st.fecha);
+    const ocupados = new Set(turnos.map(t => t.hora));
+    const cont = $('#horasCliente');
+    cont.innerHTML = '';
+
+    HORAS.forEach(h => {
+      const ocu = ocupados.has(h) || yaPaso(st.fecha, h);
+      const sel = st.hora === h;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hora ' + (ocu ? 'ocu' : 'libre') + (sel ? ' sel' : '');
+      btn.disabled = ocu;
+      btn.innerHTML = `<span class="h">${h}</span><span class="e">${sel ? 'Seleccionado ✓' : ocu ? 'Ocupado' : 'Disponible'}</span>`;
+      btn.onclick = () => {
+        st.hora = h;
+        renderCalendario();
+      };
+      cont.appendChild(btn);
+    });
+
+    const cta = $('#btnContinuar');
+    cta.disabled = !st.hora;
+    cta.textContent = st.hora ? `Continuar · ${st.hora} hs` : 'Elegí un horario';
+  }
+
+  function renderResumen() {
+    $('#formDatos').hidden = false;
+    $('#okCard').hidden = true;
+    $('#resumenTicket').innerHTML = `
+      <div><span>Servicio</span><b>${esc(st.servicio.nombre)}</b></div>
+      <div><span>Día</span><b style="text-transform:capitalize">${esc(textoDia(st.fecha))}</b></div>
+      <div><span>Horario</span><b>${st.hora} hs</b></div>
+      <div><span>Total</span><b class="big">${pesos(st.servicio.precio)}</b></div>
+    `;
+  }
+
+  async function confirmarTurno() {
+    const nombre = $('#nombre').value.trim();
+    const wspRaw = $('#wsp').value.trim();
+    const wspDigitos = wspRaw.replace(/[\s\-()+]/g, '');
+    let ok = true;
+
+    $('#errNombre').textContent = '';
+    $('#errWsp').textContent = '';
+    $('#nombre').classList.remove('err');
+    $('#wsp').classList.remove('err');
+
+    if (nombre.length < 2) {
+      $('#errNombre').textContent = 'Ingresá tu nombre.';
+      $('#nombre').classList.add('err');
+      ok = false;
+    }
+    if (!/^\d{8,15}$/.test(wspDigitos)) {
+      $('#errWsp').textContent = 'Ingresá un WhatsApp válido (8 a 15 dígitos).';
+      $('#wsp').classList.add('err');
+      ok = false;
+    }
+    if (!ok) return;
+
+    try {
+      const turno = await crearReserva({
+        fecha: st.fecha,
+        hora: st.hora,
+        servicio: st.servicio.nombre,
+        precio: st.servicio.precio,
+        nombre,
+        telefono: wspRaw
+      });
+
+      const msg = [
+        `Hola ${CONFIG.nombre}! Reservé un turno:`,
+        `• Servicio: ${turno.servicio} (${pesos(turno.precio)})`,
+        `• Día: ${textoDia(turno.fecha)}`,
+        `• Horario: ${turno.hora} hs`,
+        `• Nombre: ${turno.nombre}`,
+        `• WhatsApp: ${turno.telefono}`
+      ].join('
+');
+
+      const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+      $('#formDatos').hidden = true;
+      const okCard = $('#okCard');
+      okCard.hidden = false;
+      okCard.innerHTML = `
+        <div class="ok-badge">✓</div>
+        <h2 class="display">Turno confirmado</h2>
+        <p class="paso-sub">${esc(turno.nombre)}, te esperamos el ${esc(textoDia(turno.fecha))} a las ${turno.hora} hs.</p>
+        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" class="btn sec" id="btnNueva" style="margin-top:10px">Hacer otra reserva</button>
+      `;
+      $('#btnNueva').onclick = () => {
+        st.servicio = null;
+        st.hora = null;
+        $('#nombre').value = '';
+        $('#wsp').value = '';
+        irAPaso(1);
+      };
+    } catch {
+      alert('Ese horario se acaba de ocupar. Elegí otro.');
+      st.hora = null;
+      irAPaso(3);
+    }
+  }
+
+  $('#heroReservar').onclick = () => {
+    $('#reserva-box').scrollIntoView({ behavior: 'smooth' });
+    irAPaso(2);
+  };
   $('#btnEmpezar').onclick = () => irAPaso(2);
   $('#btnAtras').onclick = () => irAPaso(Math.max(1, st.paso - 1));
-  $('#btnConfirmar').onclick = confirmar;
+  $('#btnContinuar').onclick = () => irAPaso(4);
+  $('#btnConfirmar').onclick = confirmarTurno;
+
   irAPaso(1);
 }
-init();
+
+/* ==========================================================
+   MODO BARBERÍA
+   ========================================================== */
+function iniciarBarberia() {
+  $('#volverCliente').href = location.pathname;
+  let fechaSel = isoFecha(new Date());
+
+  async function renderAgenda() {
+    renderDias($('#diasAdmin'), fechaSel, f => {
+      fechaSel = f;
+      renderAgenda();
+    }, true);
+
+    const turnos = await obtenerTurnosDelDia(fechaSel);
+    const porHora = Object.fromEntries(turnos.map(t => [t.hora, t]));
+    const reservas = turnos.filter(t => t.tipo === 'reserva');
+    const bloqueos = turnos.filter(t => t.tipo === 'bloqueo');
+    const total = reservas.reduce((acc, t) => acc + (Number(t.precio) || 0), 0);
+
+    $('#statsAdmin').innerHTML = `
+      <div class="stat"><b>${reservas.length}</b><small>Turnos</small></div>
+      <div class="stat"><b>${pesos(total)}</b><small>Estimado</small></div>
+      <div class="stat"><b>${bloqueos.length}</b><small>Bloqueados</small></div>
+    `;
+
+    const box = $('#listaAgenda');
+    box.innerHTML = '';
+
+    HORAS.forEach(h => {
+      const t = porHora[h];
+      const row = document.createElement('div');
+      if (t && t.tipo === 'reserva') {
+        const tel = String(t.telefono || '').replace(/[^\d]/g, '');
+        row.className = 'fila res';
+        row.innerHTML = `
+          <span class="h">${h}</span>
+          <div class="info">
+            <b>${esc(t.nombre)}</b>
+            <span>${esc(t.servicio)} · ${pesos(t.precio)}</span>
+            <span><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">${esc(t.telefono)}</a></span>
+          </div>
+          <button type="button" class="mini">Cancelar</button>
+        `;
+        row.querySelector('button').onclick = async () => {
+          if (confirm(`¿Cancelar el turno de ${t.nombre} a las ${h}?`)) {
+            await cancelarTurno(t.id);
+            renderAgenda();
+          }
+        };
+      } else if (t && t.tipo === 'bloqueo') {
+        row.className = 'fila bloq';
+        row.innerHTML = `
+          <span class="h">${h}</span>
+          <div class="info"><b>Bloqueado</b><span>No disponible para clientes</span></div>
+          <button type="button" class="mini">Desbloquear</button>
+        `;
+        row.querySelector('button').onclick = async () => {
+          await alternarBloqueoHorario(fechaSel, h);
+          renderAgenda();
+        };
+      } else {
+        row.className = 'fila';
+        row.innerHTML = `
+          <span class="h">${h}</span>
+          <div class="info"><span>Libre</span></div>
+          <button type="button" class="mini">Bloquear</button>
+        `;
+        row.querySelector('button').onclick = async () => {
+          await alternarBloqueoHorario(fechaSel, h);
+          renderAgenda();
+        };
+      }
+      box.appendChild(row);
+    });
+  }
+
+  renderAgenda();
+}
+
+MODO_BARBERIA ? iniciarBarberia() : iniciarCliente();
 </script>
 </body>
 </html>
