@@ -598,10 +598,12 @@ const SB_ENDPOINT = `${CONFIG.supabaseUrl.replace(/\/+$/, '').replace(/\/rest\/v
 async function _sbFetch(pathOrQuery = '', options = {}) {
   const headers = {
     apikey: CONFIG.supabaseKey,
-    Authorization: `Bearer ${CONFIG.supabaseKey}`,
     'Content-Type': 'application/json',
     ...(options.headers || {})
   };
+  if (CONFIG.supabaseKey.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${CONFIG.supabaseKey}`;
+  }
   const res = await fetch(`${SB_ENDPOINT}${pathOrQuery}`, { ...options, headers });
   if (!res.ok) {
     let errBody = null;
