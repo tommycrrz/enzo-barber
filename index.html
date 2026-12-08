@@ -207,6 +207,7 @@ a{color:inherit;text-decoration:none}
 }
 .paso h2{font-size:34px;line-height:1;margin-bottom:6px}
 .paso-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.estado-carga{color:var(--muted);font-size:13px;padding:10px 0}
 
 /* ---------- Tarjetas de Servicios ---------- */
 .serv-list{display:grid;gap:14px}
@@ -379,8 +380,9 @@ a{color:inherit;text-decoration:none}
   font-size:13px;font-weight:600;white-space:nowrap;
   transition:background .15s,color .15s,transform .12s;
 }
-.mini:hover{background:var(--text);color:var(--bg)}
-.mini:active{transform:scale(.95)}
+.mini:hover:not(:disabled){background:var(--text);color:var(--bg)}
+.mini:active:not(:disabled){transform:scale(.95)}
+.mini:disabled{opacity:.4;cursor:not-allowed}
 
 footer{
   margin-top:32px;padding-top:18px;border-top:1px solid var(--border);
@@ -546,7 +548,9 @@ const CONFIG = {
   cierre: 21,
   intervalo: 30,
   dias: 14,
-  dbKey: 'enzo_style_cuts_mono_v1'
+  supabaseUrl: 'https://hsabqjnrxjtzbqumtbuf.supabase.co',
+  supabaseKey: 'sb_publishable_Dt3Jj1mNPmW-k_TegyhNjQ_55vX8qQg',
+  tabla: 'turnos_barberia'
 };
 
 const SERVICIOS = [
@@ -587,55 +591,105 @@ for (let h = CONFIG.apertura; h < CONFIG.cierre; h++) {
 }
 
 /* ==========================================================
-   CAPA DE DATOS (lista para reemplazar por Supabase)
+   CAPA DE DATOS CON SUPABASE REST API (turnos_barberia)
    ========================================================== */
-function _leer() {
-  try { return JSON.parse(localStorage.getItem(CONFIG.dbKey)) || []; } catch { return []; }
-}
-function _guardar(lista) {
-  try { localStorage.setItem(CONFIG.dbKey, JSON.stringify(lista)); } catch {}
+const SB_ENDPOINT = `${CONFIG.supabaseUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/, '')}/rest/v1/${CONFIG.tabla}`;
+
+async function _sbFetch(pathOrQuery = '', options = {}) {
+  const headers = {
+    apikey: CONFIG.supabaseKey,
+    Authorization: `Bearer ${CONFIG.supabaseKey}`,
+    'Content-Type': 'application/json',
+    ...(options.headers || {})
+  };
+  const res = await fetch(`${SB_ENDPOINT}${pathOrQuery}`, { ...options, headers });
+  if (!res.ok) {
+    let errBody = null;
+    try { errBody = await res.json(); } catch {}
+    const err = new Error(errBody?.message || `Error HTTP ${res.status}`);
+    err.status = res.status;
+    err.code = errBody?.code || '';
+    throw err;
+  }
+  if (res.status === 204) return null;
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
 }
 
 async function obtenerTurnosDelDia(fecha) {
-  return _leer().filter(t => t.fecha === fecha).sort((a, b) => a.hora.localeCompare(b.hora));
+  const query = `?fecha=eq.${encodeURIComponent(fecha)}&order=hora.asc`;
+  const rows = await _sbFetch(query, { method: 'GET' });
+  return Array.isArray(rows) ? rows : [];
 }
 
 async function crearReserva(datos) {
-  const lista = _leer();
-  if (lista.some(t => t.fecha === datos.fecha && t.hora === datos.hora)) {
-    throw new Error('OCUPADO');
-  }
-  const nuevo = {
-    id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+  const payload = {
+    fecha: datos.fecha,
+    hora: datos.hora,
     tipo: 'reserva',
-    ...datos
+    servicio: datos.servicio,
+    precio: Number(datos.precio),
+    nombre: datos.nombre,
+    telefono: datos.telefono
   };
-  lista.push(nuevo);
-  _guardar(lista);
-  return nuevo;
+  try {
+    const rows = await _sbFetch('', {
+      method: 'POST',
+      headers: { Prefer: 'return=representation' },
+      body: JSON.stringify(payload)
+    });
+    return Array.isArray(rows) ? rows[0] : rows;
+  } catch (err) {
+    if (err.code === '23505' || err.status === 409) {
+      throw new Error('OCUPADO');
+    }
+    throw err;
+  }
 }
 
 async function cancelarTurno(id) {
-  _guardar(_leer().filter(t => t.id !== id));
+  await _sbFetch(`?id=eq.${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { Prefer: 'return=minimal' }
+  });
 }
 
 async function alternarBloqueoHorario(fecha, hora) {
-  const lista = _leer();
-  const idx = lista.findIndex(t => t.fecha === fecha && t.hora === hora);
-  if (idx >= 0) {
-    if (lista[idx].tipo === 'reserva') throw new Error('RESERVADO');
-    lista.splice(idx, 1);
-    _guardar(lista);
+  const existentes = await _sbFetch(
+    `?fecha=eq.${encodeURIComponent(fecha)}&hora=eq.${encodeURIComponent(hora)}&limit=1`,
+    { method: 'GET' }
+  );
+  const actual = Array.isArray(existentes) ? existentes[0] : null;
+
+  if (actual) {
+    if (actual.tipo === 'reserva') {
+      throw new Error('RESERVADO');
+    }
+    await cancelarTurno(actual.id);
     return { bloqueado: false };
   }
-  lista.push({
-    id: 'b_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-    fecha,
-    hora,
-    tipo: 'bloqueo'
-  });
-  _guardar(lista);
-  return { bloqueado: true };
+
+  try {
+    await _sbFetch('', {
+      method: 'POST',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        fecha,
+        hora,
+        tipo: 'bloqueo',
+        servicio: null,
+        precio: null,
+        nombre: null,
+        telefono: null
+      })
+    });
+    return { bloqueado: true };
+  } catch (err) {
+    if (err.code === '23505' || err.status === 409) {
+      throw new Error('OCUPADO');
+    }
+    throw err;
+  }
 }
 
 /* ==========================================================
@@ -720,6 +774,7 @@ function iniciarCliente() {
       `;
       card.onclick = () => {
         st.servicio = s;
+        st.hora = null;
         irAPaso(3);
       };
       box.appendChild(card);
@@ -738,34 +793,46 @@ function iniciarCliente() {
       renderCalendario();
     }, false);
 
-    const turnos = await obtenerTurnosDelDia(st.fecha);
-    const ocupados = new Set(turnos.map(t => t.hora));
-    const cont = $('#horasCliente');
-    cont.innerHTML = '';
-
-    HORAS.forEach(h => {
-      const ocu = ocupados.has(h) || yaPaso(st.fecha, h);
-      const sel = st.hora === h;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'hora ' + (ocu ? 'ocu' : 'libre') + (sel ? ' sel' : '');
-      btn.disabled = ocu;
-      btn.innerHTML = `<span class="h">${h}</span><span class="e">${sel ? 'Seleccionado ✓' : ocu ? 'Ocupado' : 'Disponible'}</span>`;
-      btn.onclick = () => {
-        st.hora = h;
-        renderCalendario();
-      };
-      cont.appendChild(btn);
-    });
-
     const cta = $('#btnContinuar');
-    cta.disabled = !st.hora;
+    cta.disabled = true;
     cta.textContent = st.hora ? `Continuar · ${st.hora} hs` : 'Elegí un horario';
+
+    const cont = $('#horasCliente');
+    cont.innerHTML = '<div class="estado-carga">Consultando horarios disponibles...</div>';
+
+    try {
+      const turnos = await obtenerTurnosDelDia(st.fecha);
+      const ocupados = new Set(turnos.map(t => t.hora));
+      if (st.hora && ocupados.has(st.hora)) st.hora = null;
+
+      cont.innerHTML = '';
+      HORAS.forEach(h => {
+        const ocu = ocupados.has(h) || yaPaso(st.fecha, h);
+        const sel = st.hora === h;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hora ' + (ocu ? 'ocu' : 'libre') + (sel ? ' sel' : '');
+        btn.disabled = ocu;
+        btn.innerHTML = `<span class="h">${h}</span><span class="e">${sel ? 'Seleccionado ✓' : ocu ? 'Ocupado' : 'Disponible'}</span>`;
+        btn.onclick = () => {
+          st.hora = h;
+          renderCalendario();
+        };
+        cont.appendChild(btn);
+      });
+
+      cta.disabled = !st.hora;
+      cta.textContent = st.hora ? `Continuar · ${st.hora} hs` : 'Elegí un horario';
+    } catch {
+      cont.innerHTML = '<div class="estado-carga">No se pudieron cargar los horarios. Revisá tu conexión o intentá de nuevo.</div>';
+    }
   }
 
   function renderResumen() {
     $('#formDatos').hidden = false;
     $('#okCard').hidden = true;
+    $('#btnConfirmar').disabled = false;
+    $('#btnConfirmar').textContent = 'Confirmar turno';
     $('#resumenTicket').innerHTML = `
       <div><span>Servicio</span><b>${esc(st.servicio.nombre)}</b></div>
       <div><span>Día</span><b style="text-transform:capitalize">${esc(textoDia(st.fecha))}</b></div>
@@ -796,6 +863,10 @@ function iniciarCliente() {
       ok = false;
     }
     if (!ok) return;
+
+    const btnConf = $('#btnConfirmar');
+    btnConf.disabled = true;
+    btnConf.textContent = 'Guardando...';
 
     try {
       const turno = await crearReserva({
@@ -839,10 +910,16 @@ function iniciarCliente() {
         $('#wsp').value = '';
         irAPaso(1);
       };
-    } catch {
-      alert('Ese horario se acaba de ocupar. Elegí otro.');
-      st.hora = null;
-      irAPaso(3);
+    } catch (err) {
+      btnConf.disabled = false;
+      btnConf.textContent = 'Confirmar turno';
+      if (err.message === 'OCUPADO') {
+        alert('Ese horario se acaba de ocupar. Elegí otro.');
+        st.hora = null;
+        irAPaso(3);
+      } else {
+        alert('No se pudo guardar el turno en la base de datos. Revisá la tabla turnos_barberia y los permisos.');
+      }
     }
   }
 
@@ -871,67 +948,79 @@ function iniciarBarberia() {
       renderAgenda();
     }, true);
 
-    const turnos = await obtenerTurnosDelDia(fechaSel);
-    const porHora = Object.fromEntries(turnos.map(t => [t.hora, t]));
-    const reservas = turnos.filter(t => t.tipo === 'reserva');
-    const bloqueos = turnos.filter(t => t.tipo === 'bloqueo');
-    const total = reservas.reduce((acc, t) => acc + (Number(t.precio) || 0), 0);
-
-    $('#statsAdmin').innerHTML = `
-      <div class="stat"><b>${reservas.length}</b><small>Turnos</small></div>
-      <div class="stat"><b>${pesos(total)}</b><small>Estimado</small></div>
-      <div class="stat"><b>${bloqueos.length}</b><small>Bloqueados</small></div>
-    `;
-
     const box = $('#listaAgenda');
-    box.innerHTML = '';
+    box.innerHTML = '<div class="estado-carga">Cargando agenda desde Supabase...</div>';
 
-    HORAS.forEach(h => {
-      const t = porHora[h];
-      const row = document.createElement('div');
-      if (t && t.tipo === 'reserva') {
-        const tel = String(t.telefono || '').replace(/[^\d]/g, '');
-        row.className = 'fila res';
-        row.innerHTML = `
-          <span class="h">${h}</span>
-          <div class="info">
-            <b>${esc(t.nombre)}</b>
-            <span>${esc(t.servicio)} · ${pesos(t.precio)}</span>
-            <span><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">${esc(t.telefono)}</a></span>
-          </div>
-          <button type="button" class="mini">Cancelar</button>
-        `;
-        row.querySelector('button').onclick = async () => {
-          if (confirm(`¿Cancelar el turno de ${t.nombre} a las ${h}?`)) {
-            await cancelarTurno(t.id);
+    try {
+      const turnos = await obtenerTurnosDelDia(fechaSel);
+      const porHora = Object.fromEntries(turnos.map(t => [t.hora, t]));
+      const reservas = turnos.filter(t => t.tipo === 'reserva');
+      const bloqueos = turnos.filter(t => t.tipo === 'bloqueo');
+      const total = reservas.reduce((acc, t) => acc + (Number(t.precio) || 0), 0);
+
+      $('#statsAdmin').innerHTML = `
+        <div class="stat"><b>${reservas.length}</b><small>Turnos</small></div>
+        <div class="stat"><b>${pesos(total)}</b><small>Estimado</small></div>
+        <div class="stat"><b>${bloqueos.length}</b><small>Bloqueados</small></div>
+      `;
+
+      box.innerHTML = '';
+
+      HORAS.forEach(h => {
+        const t = porHora[h];
+        const row = document.createElement('div');
+        if (t && t.tipo === 'reserva') {
+          const tel = String(t.telefono || '').replace(/[^\d]/g, '');
+          row.className = 'fila res';
+          row.innerHTML = `
+            <span class="h">${h}</span>
+            <div class="info">
+              <b>${esc(t.nombre)}</b>
+              <span>${esc(t.servicio)} · ${pesos(t.precio)}</span>
+              <span><a href="https://wa.me/${esc(tel)}" target="_blank" rel="noopener">${esc(t.telefono)}</a></span>
+            </div>
+            <button type="button" class="mini">Cancelar</button>
+          `;
+          const btn = row.querySelector('button');
+          btn.onclick = async () => {
+            if (confirm(`¿Cancelar el turno de ${t.nombre} a las ${h}?`)) {
+              btn.disabled = true;
+              await cancelarTurno(t.id);
+              renderAgenda();
+            }
+          };
+        } else if (t && t.tipo === 'bloqueo') {
+          row.className = 'fila bloq';
+          row.innerHTML = `
+            <span class="h">${h}</span>
+            <div class="info"><b>Bloqueado</b><span>No disponible para clientes</span></div>
+            <button type="button" class="mini">Desbloquear</button>
+          `;
+          const btn = row.querySelector('button');
+          btn.onclick = async () => {
+            btn.disabled = true;
+            await alternarBloqueoHorario(fechaSel, h);
             renderAgenda();
-          }
-        };
-      } else if (t && t.tipo === 'bloqueo') {
-        row.className = 'fila bloq';
-        row.innerHTML = `
-          <span class="h">${h}</span>
-          <div class="info"><b>Bloqueado</b><span>No disponible para clientes</span></div>
-          <button type="button" class="mini">Desbloquear</button>
-        `;
-        row.querySelector('button').onclick = async () => {
-          await alternarBloqueoHorario(fechaSel, h);
-          renderAgenda();
-        };
-      } else {
-        row.className = 'fila';
-        row.innerHTML = `
-          <span class="h">${h}</span>
-          <div class="info"><span>Libre</span></div>
-          <button type="button" class="mini">Bloquear</button>
-        `;
-        row.querySelector('button').onclick = async () => {
-          await alternarBloqueoHorario(fechaSel, h);
-          renderAgenda();
-        };
-      }
-      box.appendChild(row);
-    });
+          };
+        } else {
+          row.className = 'fila';
+          row.innerHTML = `
+            <span class="h">${h}</span>
+            <div class="info"><span>Libre</span></div>
+            <button type="button" class="mini">Bloquear</button>
+          `;
+          const btn = row.querySelector('button');
+          btn.onclick = async () => {
+            btn.disabled = true;
+            await alternarBloqueoHorario(fechaSel, h);
+            renderAgenda();
+          };
+        }
+        box.appendChild(row);
+      });
+    } catch {
+      box.innerHTML = '<div class="estado-carga">Error al conectar con Supabase. Verificá la tabla turnos_barberia y la política RLS.</div>';
+    }
   }
 
   renderAgenda();
