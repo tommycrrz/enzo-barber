@@ -4,22 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ENZO STYLE CUTS · Reservá tu turno</title>
-<meta name="theme-color" content="#0D0D0F">
+<meta name="theme-color" content="#080809">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#09090B;
-  --surface:#121215;
-  --surface-2:#19191E;
-  --surface-3:#222229;
-  --border:#27272F;
-  --border-hi:#3A3A45;
-  --text:#F4F4F5;
-  --muted:#8E8E9A;
-  --yellow:#FACC15;
-  --yellow-soft:rgba(250,204,21,.10);
+  --bg:#080809;
+  --surface:#111114;
+  --surface-2:#18181C;
+  --surface-3:#222228;
+  --border:#27272E;
+  --border-hi:#3F3F4A;
+  --text:#FAFAFA;
+  --text-soft:#D4D4D8;
+  --muted:#8E8E98;
   --radius:16px;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -34,15 +33,15 @@ body{
   line-height:1.5;
   min-height:100vh;
   background-image:
-    radial-gradient(800px 420px at 50% -140px, rgba(250,204,21,.08), transparent 70%),
-    radial-gradient(600px 300px at 85% 30%, rgba(255,255,255,.02), transparent 70%);
-  padding-bottom:calc(32px + env(safe-area-inset-bottom,0));
+    radial-gradient(760px 380px at 50% -130px, rgba(255,255,255,.07), transparent 72%),
+    radial-gradient(560px 280px at 85% 28%, rgba(255,255,255,.025), transparent 70%);
+  padding-bottom:calc(36px + env(safe-area-inset-bottom,0));
 }
 
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 [hidden]{display:none!important}
 
 .wrap{width:100%;max-width:600px;margin:0 auto;padding-inline:18px}
@@ -51,10 +50,10 @@ a{color:inherit;text-decoration:none}
 /* ================= NAVBAR SUPERIOR ================= */
 .topbar{
   position:sticky;top:0;z-index:30;
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  background:rgba(9,9,11,.82);
-  border-bottom:1px solid rgba(39,39,47,.7);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  background:rgba(8,8,9,.85);
+  border-bottom:1px solid rgba(39,39,46,.8);
   padding-top:env(safe-area-inset-top,0);
 }
 .topbar-in{
@@ -63,12 +62,12 @@ a{color:inherit;text-decoration:none}
 }
 .nav-brand{
   font-family:'Bebas Neue',sans-serif;
-  font-size:22px;letter-spacing:.08em;
+  font-size:22px;letter-spacing:.08em;color:var(--text);
 }
 .nav-links{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:600;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
 .nav-cta{
-  padding:8px 14px;border-radius:999px;
+  padding:8px 15px;border-radius:999px;
   background:var(--text);color:var(--bg);
   font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
   transition:transform .15s var(--ease),background .2s;
@@ -84,11 +83,11 @@ a{color:inherit;text-decoration:none}
 .barber-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .barber-pill{
   display:inline-flex;align-items:center;gap:8px;
-  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;
+  font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.08em;color:var(--text);
 }
 .barber-pill::before{
-  content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);
-  box-shadow:0 0 10px var(--yellow);
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--text);
+  box-shadow:0 0 10px rgba(255,255,255,.7);
 }
 .barber-bar a{
   font-size:13px;font-weight:600;color:var(--muted);
@@ -108,21 +107,19 @@ a{color:inherit;text-decoration:none}
   font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
   margin-bottom:14px;
 }
-.hero h1{
-  font-size:clamp(50px,14vw,76px);
-  line-height:.94;
-  letter-spacing:.05em;
-}
-.hero .lema{
+.hero h1.lema{
   font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(30px,8.5vw,44px);
-  letter-spacing:.08em;
-  line-height:1.05;
-  margin-top:6px;
+  font-size:clamp(48px,13.5vw,74px);
+  font-weight:400;
+  letter-spacing:.06em;
+  line-height:.96;
+  color:var(--text);
 }
-.hero .lema .y{color:var(--yellow)}
+.hero h1.lema .accent{
+  color:var(--text-soft);
+}
 .hero-sub{
-  max-width:420px;margin:12px auto 0;
+  max-width:420px;margin:14px auto 0;
   color:var(--muted);font-size:15px;
 }
 .hero-actions{
@@ -130,32 +127,41 @@ a{color:inherit;text-decoration:none}
   margin-top:22px;
 }
 @media(min-width:440px){
-  .hero-actions{grid-template-columns:1.35fr 1fr}
+  .hero-actions{grid-template-columns:1.25fr 1fr}
 }
 
 /* ================= BOTONES ================= */
 .btn{
   position:relative;overflow:hidden;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
   width:100%;min-height:54px;padding:0 18px;
   border-radius:14px;
   background:var(--text);color:var(--bg);
   font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.09em;line-height:1;
-  transition:transform .16s var(--ease),background .2s,box-shadow .25s,opacity .2s;
+  transition:transform .16s var(--ease),background .2s,box-shadow .25s,opacity .2s,border-color .2s;
 }
-.btn:hover:not(:disabled){background:#fff}
+.btn:hover:not(:disabled){background:#FFFFFF}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
+
 .btn.sec{
-  background:var(--surface);color:var(--text);
-  border:1px solid var(--border);
-  font-family:'Barlow',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--border-hi);
 }
-.btn.sec:hover:not(:disabled){background:var(--surface-2);border-color:var(--border-hi)}
+.btn.sec:hover:not(:disabled){background:var(--surface-3);border-color:#52525E}
+
+.btn.sec.texto-chico{
+  font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;letter-spacing:.02em;
+}
+
+.btn svg.wa-ico{
+  width:21px;height:21px;flex-shrink:0;display:block;
+}
+
 .btn.pulso:not(:disabled){animation:pulso 2.8s ease-in-out infinite}
 @keyframes pulso{
-  0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}
-  50%{box-shadow:0 0 24px 2px rgba(250,204,21,.22)}
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+  50%{box-shadow:0 0 24px 2px rgba(255,255,255,.16)}
 }
 
 /* ================= CONTENEDOR FLUJO DE RESERVA ================= */
@@ -164,7 +170,7 @@ a{color:inherit;text-decoration:none}
   border:1px solid var(--border);
   border-radius:22px;
   padding:20px 18px 22px;
-  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  box-shadow:0 24px 54px rgba(0,0,0,.55);
 }
 .prog-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -186,7 +192,7 @@ a{color:inherit;text-decoration:none}
   height:4px;border-radius:999px;background:var(--surface-3);overflow:hidden;position:relative;
 }
 .prog-bars i::after{
-  content:"";position:absolute;inset:0;background:var(--yellow);
+  content:"";position:absolute;inset:0;background:var(--text);
   transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);
 }
 .prog-bars i.on::after{transform:scaleX(1)}
@@ -202,7 +208,7 @@ a{color:inherit;text-decoration:none}
 .paso h2{font-size:34px;line-height:1;margin-bottom:6px}
 .paso-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
 
-/* ---------- Tarjetas de Servicios (estilo Luxury) ---------- */
+/* ---------- Tarjetas de Servicios ---------- */
 .serv-list{display:grid;gap:14px}
 .serv-card{
   display:block;width:100%;text-align:left;
@@ -214,17 +220,17 @@ a{color:inherit;text-decoration:none}
 }
 .serv-card:hover{border-color:var(--border-hi);background:var(--surface-3)}
 .serv-card:active{transform:scale(.98)}
-.serv-card.sel{border-color:var(--yellow);background:linear-gradient(180deg,rgba(250,204,21,.07),var(--surface-2))}
+.serv-card.sel{border-color:var(--text);background:linear-gradient(180deg,rgba(255,255,255,.07),var(--surface-2))}
 .serv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .dur-pill{
   display:inline-block;padding:4px 10px;border-radius:999px;
   background:var(--surface);border:1px solid var(--border);
-  font-size:12px;font-weight:600;color:var(--muted);
+  font-size:12px;font-weight:600;color:var(--text-soft);
 }
 .serv-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.05em;line-height:1.05}
 .serv-desc{font-size:14px;color:var(--muted);margin-top:4px}
-.serv-bullets{list-style:none;margin-top:12px;display:grid;gap:5px;font-size:13px;color:#C8C8D0}
-.serv-bullets li::before{content:"• ";color:var(--yellow);font-weight:700}
+.serv-bullets{list-style:none;margin-top:12px;display:grid;gap:5px;font-size:13px;color:var(--text-soft)}
+.serv-bullets li::before{content:"• ";color:var(--text);font-weight:700}
 .serv-foot{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
@@ -241,7 +247,7 @@ a{color:inherit;text-decoration:none}
 .chip-resumen{
   display:inline-flex;align-items:center;gap:10px;
   padding:8px 14px;border-radius:999px;
-  background:var(--surface-2);border:1px solid var(--border);
+  background:var(--surface-2);border:1px solid var(--border-hi);
   font-size:13px;font-weight:600;margin-bottom:16px;
 }
 .chip-resumen b{font-family:'Bebas Neue',sans-serif;font-size:20px;font-weight:400;letter-spacing:.06em}
@@ -278,13 +284,13 @@ a{color:inherit;text-decoration:none}
 }
 .hora .h{font-family:'Bebas Neue',sans-serif;font-size:27px;letter-spacing:.07em;line-height:1}
 .hora .e{font-size:13px;font-weight:600;color:var(--muted)}
-.hora.libre:hover{border-color:var(--border-hi)}
+.hora.libre:hover{border-color:var(--border-hi);background:var(--surface-3)}
 .hora.libre:active{transform:scale(.98)}
 .hora.ocu{opacity:.42;cursor:not-allowed;background:transparent;border-style:dashed}
 .hora.ocu .h{text-decoration:line-through}
 .hora.sel{
-  background:var(--text);color:var(--bg);border-color:var(--yellow);
-  box-shadow:inset 4px 0 0 var(--yellow);
+  background:var(--text);color:var(--bg);border-color:var(--text);
+  box-shadow:inset 5px 0 0 #52525B;
 }
 .hora.sel .e{color:#27272A}
 
@@ -314,9 +320,9 @@ a{color:inherit;text-decoration:none}
   background:var(--surface-2);border:1px solid var(--border);
   font-size:16px;transition:border-color .2s,box-shadow .2s;
 }
-.campo input:focus{outline:0;border-color:var(--yellow);box-shadow:0 0 0 3px rgba(250,204,21,.14)}
-.campo input.err{border-color:#EF4444}
-.err-txt{color:#F87171;font-size:12px;min-height:16px;margin-top:4px}
+.campo input:focus{outline:0;border-color:var(--text);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.campo input.err{border-color:#A1A1AA}
+.err-txt{color:#D4D4D8;font-size:12px;min-height:16px;margin-top:4px}
 
 .ok-card{
   text-align:center;padding:8px 0 4px;
@@ -327,7 +333,7 @@ a{color:inherit;text-decoration:none}
   display:grid;place-items:center;font-size:28px;font-weight:700;
 }
 
-/* ================= BLOQUES INFORMATIVOS (ESTILO LUXURY) ================= */
+/* ================= BLOQUES INFORMATIVOS ================= */
 .info-section{margin-top:26px;display:grid;gap:16px}
 .info-card{
   background:var(--surface);
@@ -412,12 +418,16 @@ footer{
   <div data-solo="cliente">
     <section class="hero">
       <span class="hero-tag">Turnos online · 30 min</span>
-      <h1 class="display">ENZO STYLE CUTS</h1>
-      <p class="lema"><span class="y">RESERVA</span> tu turno</p>
+      <h1 class="lema">RESERVÁ <span class="accent">tu turno</span></h1>
       <p class="hero-sub">Elegí tu servicio, día y horario sin esperas. Atención de lunes a sábado de 09:00 a 21:00 hs.</p>
       <div class="hero-actions">
         <button type="button" class="btn pulso" id="heroReservar">Reservar turno</button>
-        <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">WhatsApp directo</a>
+        <a class="btn sec" href="https://wa.me/5493856115185?text=Hola!%20Quiero%20consultar%20por%20un%20turno%20en%20Enzo%20Style%20Cuts" target="_blank" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
       </div>
     </section>
 
@@ -482,7 +492,7 @@ footer{
       </div>
     </section>
 
-    <!-- BLOQUES INFORMATIVOS (ESTILO LUXURY) -->
+    <!-- BLOQUES INFORMATIVOS -->
     <div class="info-section" id="servicios-sec">
       <article class="info-card">
         <p class="sec-kicker">Tarifas claras</p>
@@ -503,7 +513,12 @@ footer{
           <div class="hour-row"><span>Domingos</span><b>Cerrado</b></div>
         </div>
         <div class="contact-actions">
-          <a class="btn sec" href="https://wa.me/5493856115185" target="_blank" rel="noopener">Escribir por WhatsApp · +54 9 3856 11-5185</a>
+          <a class="btn sec" href="https://wa.me/5493856115185?text=Hola!%20Quiero%20consultar%20por%20un%20turno%20en%20Enzo%20Style%20Cuts" target="_blank" rel="noopener">
+            <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
         </div>
       </article>
     </div>
@@ -531,7 +546,7 @@ const CONFIG = {
   cierre: 21,
   intervalo: 30,
   dias: 14,
-  dbKey: 'enzo_style_cuts_luxury_v1'
+  dbKey: 'enzo_style_cuts_mono_v1'
 };
 
 const SERVICIOS = [
@@ -799,8 +814,7 @@ function iniciarCliente() {
         `• Horario: ${turno.hora} hs`,
         `• Nombre: ${turno.nombre}`,
         `• WhatsApp: ${turno.telefono}`
-      ].join('
-');
+      ].join('\n');
 
       const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
       $('#formDatos').hidden = true;
@@ -810,8 +824,13 @@ function iniciarCliente() {
         <div class="ok-badge">✓</div>
         <h2 class="display">Turno confirmado</h2>
         <p class="paso-sub">${esc(turno.nombre)}, te esperamos el ${esc(textoDia(turno.fecha))} a las ${turno.hora} hs.</p>
-        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-        <button type="button" class="btn sec" id="btnNueva" style="margin-top:10px">Hacer otra reserva</button>
+        <a class="btn" href="${waUrl}" target="_blank" rel="noopener">
+          <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <button type="button" class="btn sec texto-chico" id="btnNueva" style="margin-top:10px">Hacer otra reserva</button>
       `;
       $('#btnNueva').onclick = () => {
         st.servicio = null;
